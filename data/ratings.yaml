@@ -1,0 +1,405 @@
+# 발표 평가 (2026-12-02). 공개 초록의 한국어 요약과 핵심 주장만 읽고 매긴 1인 판단임.
+# 별점 = e+n+g+m 합계(4~12): 11~12 → 5, 9~10 → 4, 7~8 → 3, 5~6 → 2, 4 → 1.
+# e는 핵심 주장 가운데 숫자가 든 문장 수로 자동 계산(2개 이상 3, 1개 2, 없음 1). eo가 있으면 손으로 고친 값.
+# r(한국 연구기관 적용 관련성)은 별점에 넣지 않음. 설명문이 없는 발표는 평가하지 않아 이 파일에 없음.
+criteria:
+  - {key: e, label: 근거의 구체성, levels: ["정성적 설명만 있음", "수치가 든 주장이 하나", "수치가 든 주장이 둘 이상"]}
+  - {key: n, label: 신규성, levels: ["현황 소개나 기존 방법의 적용", "새 도구, 개선, 체계적 비교", "통념을 뒤집는 측정, 첫 사례, 새 문제 정의"]}
+  - {key: g, label: 일반성, levels: ["한 시설, 한 응용, 한 장비", "여러 응용이나 장비, 또는 다시 쓸 수 있는 도구", "여러 시설이나 벤더에 걸친 확인, 또는 커뮤니티 표준"]}
+  - {key: m, label: 성숙도, levels: ["구상, 입장, 진행 중", "시제품과 실험 평가", "운영 중인 시스템에서 실증하거나 운영함"]}
+tiers:
+  - min: 5
+    label: 별 다섯만
+    read:
+      - "새 방법을 제안한 발표가 아니라, 운영 중인 시스템에서 재어 보니 믿던 것이 맞지 않았다는 발표가 대부분임. 신형 GPU, 명목상 같은 노드, 컴파일러, 수학 라이브러리, 실패 통계, 계정 관리가 그 대상임."
+      - "주제가 검증과 통제에 몰림. 검증·신뢰 주제는 평가한 발표의 12%가 별 다섯이고, 양자는 0건, 데이터·워크플로·네트워크는 93건 중 1건임."
+      - "에이전트에 관해서는 능력을 보인 발표가 아니라 통제 방법을 보인 발표가 가장 단단함. 권한 경계를 다룬 발표 6건 중 3건이 별 다섯임."
+      - "논문 세션은 16건 중 1건뿐임. 논문은 방법 제안이 중심이어서, 여러 시설에 걸친 확인과 운영 실증을 높게 치는 이 기준에서는 덜 받음."
+  - min: 4
+    label: 별 넷 이상
+    read:
+      - "무엇이 문제인지에 더해 어떻게 다루는지가 들어옴. 혼합 정밀도, 오차 한계 손실 압축, 선택적 측정, 스케줄링처럼 수치로 평가한 방법이 이 단계에서 늘어남."
+      - "주제별로 별 넷 이상의 비율은 에너지 59%, 검증 54%, 에이전트 43%, 성능 38%, 데이터 35%, 운영 32%, 양자 13%임. 에너지와 검증은 측정이 곧 주제여서 근거가 구체적임."
+      - "논문 세션은 38건 중 28건(74%)이 별 넷 이상이고 워크숍은 36%임. 논문은 고르게 높고, 워크숍은 편차가 큼."
+      - "양자 통합, 데이터 연합, 과학 영상, 과학 기계학습은 이 단계에서도 거의 빠짐. 수치 근거가 적거나 한 응용의 사례임."
+  - min: 3
+    label: 별 셋 이상
+    read:
+      - "평가한 발표의 86%가 들어와 전체 종합과 거의 같아짐. 새로 들어오는 것은 구상, 시제품, 사업 소개임."
+      - "양자와 HPC의 통합, Genesis Mission에 관한 고찰은 근거 발표 대부분이 별 셋 이하임. 방향을 보여 주는 내용이지 확인된 결과는 아님."
+      - "종합 고찰 가운데 '전문가의 절차를 파일로 남김', '가속기 다변화에 대비한 이식성 확인', '긴급 대응 계산 준비'는 별 넷 이상의 근거가 없음. 제안으로 읽어야 함."
+ratings:
+  misc105: {e: 1, n: 3, g: 2, m: 2, r: 3, star: 3, why: "드러나지 않는 실패라는 문제 제기"}
+  misc106: {e: 1, n: 1, g: 2, m: 2, r: 2, star: 2, why: "AI 도구 배치 표준화"}
+  misc111: {e: 1, n: 1, g: 1, m: 2, r: 2, star: 2, why: "센터 연구 개관"}
+  misc114: {e: 1, n: 1, g: 2, m: 1, r: 1, star: 2, why: "가속기와 네트워크 전망"}
+  misc133: {e: 1, n: 2, g: 2, m: 1, r: 2, star: 2, why: "연합 서버리스 구상"}
+  misc137: {e: 1, n: 1, g: 2, m: 1, r: 3, star: 2, why: "연구 데이터 관리 재검토"}
+  misc138: {e: 1, n: 1, g: 1, m: 3, r: 2, star: 2, why: "엑사급 시스템 설치의 교훈"}
+  misc140: {e: 1, n: 2, g: 3, m: 3, r: 2, star: 4, why: "권한 없는 단순 컨테이너 주장"}
+  misc141: {e: 1, n: 1, g: 2, m: 2, r: 2, star: 2, why: "양자 스택 통합 소개"}
+  misc142: {e: 1, n: 1, g: 3, m: 2, r: 3, star: 3, why: "연합 플랫폼 소개"}
+  misc144: {e: 1, n: 1, g: 2, m: 1, r: 2, star: 2, why: "에이전트와 데이터 인프라 전망"}
+  misc155: {e: 1, n: 2, g: 1, m: 3, r: 3, star: 3, why: "초당 280 GB 시설의 데이터 축소 설계"}
+  misc163: {e: 1, n: 1, g: 2, m: 2, r: 2, star: 2, why: "에이전트 격리 도구 소개"}
+  misc170: {e: 1, n: 1, g: 2, m: 1, r: 2, star: 2, why: "센터 전략 개관"}
+  misc171: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "성능 분석 자동화"}
+  misc176: {e: 1, n: 2, g: 2, m: 1, r: 3, star: 2, why: "긴급 과학의 정의"}
+  misc199: {e: 1, n: 1, g: 2, m: 1, r: 2, star: 2, why: "대형 사업과 파이썬의 관계 개관"}
+  misc200: {e: 1, n: 2, g: 1, m: 3, r: 1, star: 3, why: "벤더의 새 프로그래밍 추상화"}
+  misc202: {e: 1, n: 1, g: 2, m: 1, r: 2, star: 2, why: "연구 인프라의 역할 개관"}
+  misc221: {e: 1, n: 1, g: 2, m: 1, r: 2, star: 2, why: "양자 통합 과제 개관"}
+  misc234: {e: 1, n: 1, g: 1, m: 1, r: 1, star: 1, why: "전망 강연"}
+  misc235: {e: 1, n: 1, g: 1, m: 3, r: 1, star: 2, why: "우주론 시뮬레이션 소개"}
+  misc236: {e: 1, n: 1, g: 2, m: 1, r: 1, star: 2, why: "전망 강연"}
+  misc237: {e: 1, n: 2, g: 2, m: 1, r: 2, star: 2, why: "전 단계 GPU 처리 주장"}
+  pap1017: {e: 3, n: 2, g: 1, m: 3, r: 3, star: 4, why: "엑사급 시스템의 응용 준비 조직"}
+  pap104: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "다중 에이전트 서빙 캐시"}
+  pap1104: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "구조적 희소 행렬곱"}
+  pap1109: {e: 3, n: 2, g: 1, m: 3, r: 2, star: 4, why: "엑사급 유한요소 계산"}
+  pap1162: {e: 2, n: 2, g: 2, m: 3, r: 2, star: 4, why: "자원을 나눌 때의 AI 워크로드 거동"}
+  pap117: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "예측형 학습 전력 관리"}
+  pap132: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "전문가를 서비스로 분리"}
+  pap134: {e: 2, n: 3, g: 2, m: 2, r: 2, star: 4, why: "학습 중 조용한 손상을 징후로 감시"}
+  pap186: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "메모리 오류 정정 조율"}
+  pap264: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "커널 분할 추론"}
+  pap275: {e: 3, n: 2, g: 2, m: 3, r: 1, star: 4, why: "실행 중 성능 변동 진단"}
+  pap276: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "저정밀 연산기로 배정밀도 행렬곱"}
+  pap282: {e: 2, n: 3, g: 3, m: 2, r: 2, star: 4, why: "코딩 에이전트의 가속기 이식 능력 평가"}
+  pap285: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "에이전트 워크플로 자원 관리"}
+  pap297: {e: 2, n: 3, g: 2, m: 2, r: 3, star: 4, why: "필요한 정밀도를 다시 물음"}
+  pap332: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "점진적 압축"}
+  pap341: {e: 3, n: 2, g: 1, m: 3, r: 1, star: 4, why: "대규모 도킹"}
+  pap347: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "장치 한 대로 대규모 학습 모의"}
+  pap433: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "오류 전파의 시간 모델"}
+  pap435: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "추론의 선택적 보호"}
+  pap448: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "다중 모달 학습 메모리"}
+  pap468: {e: 1, n: 2, g: 1, m: 2, r: 1, star: 2, why: "방사선 상관 결함 대응"}
+  pap495: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "여러 추상화 수준의 결함 분석"}
+  pap496: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "관심 영역 GPU 압축"}
+  pap521: {e: 1, n: 3, g: 3, m: 2, r: 2, star: 4, why: "세 벤더 GPU의 결함 주입 비교"}
+  pap529: {e: 3, n: 3, g: 2, m: 2, r: 2, star: 4, why: "하류 관심량의 오차를 예측"}
+  pap535: {e: 2, n: 2, g: 2, m: 3, r: 2, star: 4, why: "텔레메트리와 작업 기록의 연결"}
+  pap575: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "AI 가속기의 과학 워크로드 사례"}
+  pap634: {e: 1, n: 2, g: 3, m: 2, r: 2, star: 3, why: "양자 통합 소프트웨어 경로"}
+  pap652: {e: 3, n: 2, g: 3, m: 3, r: 2, star: 5, why: "여러 클라우드의 GPU 장애 관리"}
+  pap662: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "혼합 워크플로 관측"}
+  pap681: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "영차 최적화의 결함 허용"}
+  pap753: {e: 1, n: 2, g: 2, m: 2, r: 3, star: 3, why: "LLM이 작업 관리에 주는 효용 조사"}
+  pap819: {e: 3, n: 3, g: 2, m: 2, r: 2, star: 4, why: "통합형과 분리형이 유리한 조건을 가름"}
+  pap886: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "크기와 오차를 함께 통제"}
+  pap887: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "고정밀 재구성의 구현 개선"}
+  pap908: {e: 3, n: 3, g: 2, m: 2, r: 3, star: 4, why: "텔레메트리 분석 에이전트의 신뢰도 조사"}
+  pap943: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "묶음 혼합 워크로드"}
+  ws_aaihpc103: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "직렬 코드의 병렬 변환 워크플로"}
+  ws_aaihpc104: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "에이전트의 클라우드 HPC 작업 평가"}
+  ws_aaihpc107: {e: 3, n: 3, g: 2, m: 2, r: 3, star: 4, why: "검사를 통과한 거짓 양성을 잡음"}
+  ws_aaihpc109: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "특수 장치로의 커널 이식 54과제"}
+  ws_aaihpc114: {e: 3, n: 2, g: 2, m: 2, r: 3, star: 4, why: "포트란 현대화와 정확한 검증 오라클"}
+  ws_aaihpc117: {e: 3, n: 2, g: 1, m: 2, r: 2, star: 3, why: "화학 설계에 도구 호출 결합"}
+  ws_aaihpc122: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "에이전트용 경량 실행 도구"}
+  ws_aaihpc124: {e: 3, n: 3, g: 3, m: 3, r: 3, star: 5, why: "에이전트가 인프라의 전제를 깬다는 운영 기록"}
+  ws_aaihpc126: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "클러스터 간 에이전트 스킬"}
+  ws_aaihpc130: {e: 2, n: 3, g: 2, m: 2, r: 2, star: 4, why: "에이전트 상태 입출력의 첫 특성 분석"}
+  ws_aaihpc131: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "양자 방언 번역"}
+  ws_aaihpc132: {e: 3, n: 3, g: 2, m: 3, r: 3, star: 5, why: "모델 밖에서 출처 레이블로 방어"}
+  ws_aaihpc134: {e: 1, n: 2, g: 2, m: 2, r: 3, star: 3, why: "시스템 관리 에이전트"}
+  ws_aaihpc137: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "패키지 레시피 생성 조건 연구"}
+  ws_aaihpc139: {e: 3, n: 3, g: 2, m: 3, r: 3, star: 5, why: "비트 동일 이중 관문으로 변환을 검증"}
+  ws_aaihpc142: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "분산 학습 계획의 시간 추정"}
+  ws_aaihpc144: {e: 2, n: 2, g: 3, m: 2, r: 3, star: 4, why: "표준 호환 에이전트 출처 기록"}
+  ws_aaihpc146: {e: 3, n: 3, g: 1, m: 2, r: 3, star: 4, why: "답할 수 없는 질문을 거절하는지 평가"}
+  ws_ai4s101: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "환경 자동 구성과 벤치마크"}
+  ws_ai4s106: {e: 1, n: 2, g: 1, m: 2, r: 1, star: 2, why: "구성 변수 역설계"}
+  ws_ai4s109: {e: 2, n: 3, g: 2, m: 2, r: 3, star: 4, why: "라이브러리 관례까지 보는 코드 평가"}
+  ws_ai4s111: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "대리모델 배치 구성 탐색"}
+  ws_ai4s121: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "도메인 병렬화 추상화"}
+  ws_ai4s127: {e: 2, n: 2, g: 1, m: 2, r: 3, star: 3, why: "토카막 방전 11,573건으로 사전학습"}
+  ws_ai4s128: {e: 3, n: 3, g: 2, m: 2, r: 2, star: 4, why: "에이전트가 입출력의 예측 가능성을 깸"}
+  ws_ai4s130: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "커넥톰 생성의 비용 분석"}
+  ws_ai4s131: {e: 2, n: 2, g: 1, m: 2, r: 3, star: 3, why: "방사광 분광 분석 에이전트"}
+  ws_ai4s134: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "유동 대리모델 평가"}
+  ws_ai4s139: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "정확도보다 물리적 실행 가능성"}
+  ws_ai4s140: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "측정값으로 예측을 보정"}
+  ws_aihpc101: {e: 3, n: 3, g: 1, m: 2, r: 1, star: 4, why: "양자화가 자동으로 빨라지지 않음"}
+  ws_aihpc107: {e: 3, n: 3, g: 2, m: 3, r: 3, star: 5, why: "유휴 노드를 쓰는 LLM 서빙"}
+  ws_aihpc110: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "GPU 하나에서 여러 모델 서빙"}
+  ws_aihpc112: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "GPU 토큰화"}
+  ws_aihpc117: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "희소 합성곱 분석"}
+  ws_aihpc118: {e: 1, n: 2, g: 1, m: 2, r: 1, star: 2, why: "두 장치의 학습 에너지 비교"}
+  ws_aihpc120: {e: 3, n: 3, g: 1, m: 2, r: 1, star: 4, why: "요청 난이도를 미리 알 수 없음을 보임"}
+  ws_aihpc121: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "통신과 계산 겹치기"}
+  ws_aihpc123: {e: 3, n: 2, g: 1, m: 3, r: 2, star: 4, why: "1,750억 파라미터까지 학습 조사"}
+  ws_aihpc124: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "가속기 설계 공간 탐색"}
+  ws_aihpc125: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "학습 생애주기 전체의 에너지"}
+  ws_aihpc127: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "여러 가속기에서의 MoE 학습"}
+  ws_aihpc128: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "결합 워크플로 자원 특성화"}
+  ws_canolt101: {e: 1, n: 2, g: 3, m: 3, r: 2, star: 4, why: "스케줄러의 새 컨테이너 연동 지점"}
+  ws_canolt102: {e: 1, n: 2, g: 2, m: 3, r: 1, star: 3, why: "덧씌움 이미지 빌드"}
+  ws_canolt103: {e: 1, n: 1, g: 1, m: 1, r: 1, star: 1, why: "에이전트와 컨테이너 결합 설명"}
+  ws_canolt104: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "HTTP 트래픽을 고속망으로"}
+  ws_canolt105: {e: 1, n: 1, g: 1, m: 3, r: 2, star: 2, why: "수천 명에게 제공하는 노트북 서비스"}
+  ws_canolt106: {e: 1, n: 2, g: 2, m: 1, r: 1, star: 2, why: "빌드 캐시 개선 시도"}
+  ws_canolt107: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "공유 파일시스템에서의 층 풀기"}
+  ws_canopie102: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "클라우드 실험을 맡는 에이전트"}
+  ws_canopie104: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "웹어셈블리 LLM 런타임 비교"}
+  ws_canopie105: {e: 3, n: 2, g: 3, m: 3, r: 2, star: 5, why: "다중 아키텍처 스택 배포 자동화"}
+  ws_canopie110: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "재시작 없는 규모 조정"}
+  ws_canopie113: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "스냅숏 병렬 복원"}
+  ws_corr101: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "혼합 오차 분석"}
+  ws_corr103: {e: 2, n: 2, g: 3, m: 2, r: 2, star: 4, why: "벤더 공통 예외 검사"}
+  ws_corr107: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "프로세스 수 매개변수 검증"}
+  ws_corr108: {e: 3, n: 3, g: 3, m: 2, r: 2, star: 5, why: "수학 라이브러리 넷을 전수 비교"}
+  ws_corr109: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "저부담 예외 검출"}
+  ws_corr111: {e: 2, n: 3, g: 2, m: 2, r: 3, star: 4, why: "판정 통과가 동작 보존을 뜻하지 않음"}
+  ws_corr112: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "LLM으로 검증 드라이버 생성"}
+  ws_corr113: {e: 1, n: 2, g: 1, m: 3, r: 2, star: 3, why: "실제 프레임워크 알고리즘의 모델 검사"}
+  ws_corr_sh101: {e: 1, n: 2, g: 2, m: 1, r: 1, star: 2, why: "통신 라이브러리 정형화 기초"}
+  ws_echo104: {e: 1, n: 2, g: 1, m: 1, r: 1, star: 2, why: "예비 연구"}
+  ws_echo105: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "메모리 자동 조정"}
+  ws_echo106: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "과제 인지 서빙"}
+  ws_echo108: {e: 1, n: 2, g: 2, m: 2, r: 3, star: 3, why: "배치 방식 HPC 위의 연합학습"}
+  ws_echo110: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "연합 분할 학습"}
+  ws_echo112: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "서버리스 적합성 분리"}
+  ws_echo113: {e: 2, n: 2, g: 1, m: 2, r: 1, star: 3, why: "맞춤 칩 디코딩"}
+  ws_echo114: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "하위 과제 분배"}
+  ws_eesp107: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "야간 노드 셧다운과 가단성 작업"}
+  ws_eesp109: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "에너지 인지 리팩토링"}
+  ws_eesp111: {e: 1, n: 2, g: 2, m: 1, r: 1, star: 2, why: "배치 중심 최적화 제안"}
+  ws_eesp115: {e: 2, n: 2, g: 1, m: 3, r: 2, star: 3, why: "운영 전력 제어의 확장"}
+  ws_eesp118: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "운영 요건을 갖춘 최적화 캠페인"}
+  ws_eesp119: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "시설 전체 에너지 모델"}
+  ws_eesp120: {e: 3, n: 3, g: 1, m: 3, r: 2, star: 4, why: "전력 상한 뒤의 숨은 배분을 드러냄"}
+  ws_eesp121: {e: 2, n: 3, g: 1, m: 3, r: 2, star: 4, why: "같은 노드 사이의 와트당 성능 편차"}
+  ws_eesp124: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "정밀도별 에너지 분석"}
+  ws_eesp133: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "kW급 가속기 냉각 특성"}
+  ws_eesp135: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "후보 수와 실제 비용의 관계"}
+  ws_eesp141: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "Datalog 엔진 에너지 첫 분석"}
+  ws_eesp142: {e: 1, n: 2, g: 1, m: 2, r: 1, star: 2, why: "다목적 강화학습 에너지 관리"}
+  ws_eesp144: {e: 3, n: 3, g: 1, m: 3, r: 3, star: 4, why: "계측기마다 다른 전력값을 운영 랙에서 보임"}
+  ws_eesp145: {e: 3, n: 2, g: 1, m: 3, r: 2, star: 4, why: "작업 15,000개 기록으로 동작점 예측"}
+  ws_exampi103: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "태스크와 통신 결합"}
+  ws_exampi105: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "통신·계산 겹침 벤치마크"}
+  ws_exampi106: {e: 3, n: 2, g: 3, m: 2, r: 1, star: 4, why: "벤더 중립 전 대 전 교환"}
+  ws_exampi107: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "제약을 고려한 자동 튜닝"}
+  ws_exampi108: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "GPU 메모리 공유를 표준 창으로"}
+  ws_ftxs102: {e: 3, n: 3, g: 3, m: 2, r: 3, star: 5, why: "두 분야의 실패 보고를 처음 비교"}
+  ws_ftxs103: {e: 2, n: 3, g: 2, m: 2, r: 3, star: 4, why: "유효 조건 정보가 잘못된 재사용을 잡음"}
+  ws_ftxs104: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "솔버의 조용한 손상 복구"}
+  ws_ftxs106: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "저정밀 모델의 비트 반전 민감도"}
+  ws_ftxs107: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "압축 전송의 신뢰성"}
+  ws_haclph101: {e: 2, n: 2, g: 2, m: 3, r: 3, star: 4, why: "엑사급 응용의 정밀도 전환"}
+  ws_haclph105: {e: 3, n: 3, g: 2, m: 2, r: 2, star: 4, why: "4비트 연산기로 배정밀도 구성"}
+  ws_haclph111: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "8비트 정수로 촐레스키 분해"}
+  ws_haclph112: {e: 3, n: 3, g: 2, m: 2, r: 3, star: 4, why: "배정밀도 성능이 37에서 1.25로 감소"}
+  ws_haclph122: {e: 2, n: 2, g: 1, m: 2, r: 2, star: 3, why: "웨이퍼 장치에서 배정밀도"}
+  ws_hpcoda102: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "스케줄링 디지털 트윈"}
+  ws_hpcoda103: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "패킷 계수기로 메시지 크기 복원"}
+  ws_hpcoda112: {e: 2, n: 3, g: 1, m: 3, r: 3, star: 4, why: "집계 지표가 오도함을 1년 기록으로 보임"}
+  ws_hpcoda113: {e: 2, n: 2, g: 1, m: 3, r: 2, star: 3, why: "시설 전체 가속기 사용 수집"}
+  ws_hpcoda121: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "텔레메트리 표준 처리 경로"}
+  ws_hpcoda122: {e: 1, n: 2, g: 3, m: 2, r: 3, star: 3, why: "어느 사이트나 가진 정산 데이터 분석"}
+  ws_hpcoda123: {e: 1, n: 2, g: 2, m: 1, r: 2, star: 2, why: "양자 통합 환경의 역할 정리"}
+  ws_hpcoda129: {e: 2, n: 2, g: 1, m: 3, r: 1, star: 3, why: "랙 전력 텐서 분석"}
+  ws_hpcoda131: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "3차원 모니터링"}
+  ws_hpcoda136: {e: 3, n: 2, g: 2, m: 3, r: 2, star: 4, why: "운영 기록으로 GPU 분할 결정"}
+  ws_hpcsysp101: {e: 2, n: 2, g: 3, m: 3, r: 3, star: 4, why: "여러 사이트에 배치된 공개 관리 계층"}
+  ws_hpcsysp102: {e: 3, n: 1, g: 1, m: 3, r: 1, star: 3, why: "대학 전산실 현대화 경과"}
+  ws_hpcsysp103: {e: 3, n: 1, g: 1, m: 3, r: 2, star: 3, why: "중앙 패치 운영 사례"}
+  ws_hpcsysp104: {e: 2, n: 2, g: 1, m: 3, r: 3, star: 3, why: "3.28 PB를 운영 중에 이전"}
+  ws_hpcsysp105: {e: 2, n: 2, g: 3, m: 3, r: 3, star: 4, why: "교대 사이의 운영 지식 보존"}
+  ws_hpcsysp107: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "배치 방식을 공정하게 비교하는 도구"}
+  ws_hpcsysp108: {e: 1, n: 1, g: 2, m: 3, r: 2, star: 3, why: "웹 인터페이스 협력 사례"}
+  ws_hpcsysp109: {e: 1, n: 1, g: 2, m: 2, r: 3, star: 2, why: "인프라 기록 통합"}
+  ws_hpcsysp111: {e: 2, n: 2, g: 2, m: 2, r: 3, star: 3, why: "GPU 노드에서 CPU 작업 공존 개념 증명"}
+  ws_hpcsysp112: {e: 1, n: 2, g: 2, m: 2, r: 3, star: 3, why: "공정 배분 LLM 게이트웨이"}
+  ws_hpcsysp113: {e: 1, n: 2, g: 2, m: 3, r: 2, star: 3, why: "장애 뒤 전체 점검"}
+  ws_hpcsysp114: {e: 1, n: 1, g: 1, m: 2, r: 1, star: 2, why: "교육 사례"}
+  ws_hpcsysp115: {e: 1, n: 1, g: 1, m: 3, r: 2, star: 2, why: "냉각 분배 장치 운영 경험"}
+  ws_hpct102: {e: 1, n: 3, g: 3, m: 2, r: 2, star: 4, why: "결과 일치가 동작 일치를 뜻하지 않음"}
+  ws_hpct103: {e: 3, n: 3, g: 1, m: 3, r: 2, star: 4, why: "할당 구획의 기하가 실행 시간을 지배"}
+  ws_hpct105: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "스택 변화 평가 자동화"}
+  ws_hpct108: {e: 3, n: 3, g: 3, m: 3, r: 3, star: 5, why: "세 벤더 포트란 컴파일러 결함을 운영 코드로 조사"}
+  ws_hpct110: {e: 2, n: 2, g: 2, m: 3, r: 2, star: 4, why: "클러스터 전체 상시 벤치마크"}
+  ws_hppss101: {e: 1, n: 1, g: 2, m: 3, r: 2, star: 3, why: "적분기 모음의 파이썬 인터페이스"}
+  ws_hppss103: {e: 1, n: 1, g: 1, m: 2, r: 1, star: 2, why: "벤더 GPU 배치 방법 소개"}
+  ws_hppss104: {e: 1, n: 2, g: 1, m: 3, r: 2, star: 3, why: "운영 시스템에서 병렬화 실증"}
+  ws_hppss105: {e: 1, n: 2, g: 3, m: 2, r: 3, star: 3, why: "분산 서비스 생태계"}
+  ws_hust103: {e: 3, n: 3, g: 2, m: 3, r: 3, star: 5, why: "계정 13%가 신원 지원의 70%를 만듦"}
+  ws_hust104: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "워크플로 진행 화면"}
+  ws_hust105: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "비전문 연구자용 대시보드"}
+  ws_hust106: {e: 1, n: 2, g: 2, m: 3, r: 3, star: 3, why: "과거 티켓을 지식으로"}
+  ws_hust109: {e: 1, n: 2, g: 3, m: 2, r: 3, star: 3, why: "대학 워크로드 비교"}
+  ws_hust116: {e: 1, n: 2, g: 2, m: 3, r: 2, star: 3, why: "데이터 연합의 운영 타당성"}
+  ws_hust121: {e: 2, n: 2, g: 2, m: 3, r: 3, star: 4, why: "조치까지 하는 지원 에이전트"}
+  ws_hust122: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "실패 설명에 제약을 둠"}
+  ws_hust123: {e: 3, n: 2, g: 1, m: 3, r: 3, star: 4, why: "운영 도우미 로그 분석"}
+  ws_hust125: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "클러스터에서의 패키지 관리자"}
+  ws_indis101: {e: 3, n: 1, g: 3, m: 3, r: 2, star: 4, why: "전 지구 연구망 개발 현황"}
+  ws_indis102: {e: 1, n: 1, g: 3, m: 3, r: 3, star: 3, why: "운영 중인 연구 데이터 연합"}
+  ws_indis105: {e: 1, n: 2, g: 1, m: 2, r: 2, star: 2, why: "로컬 LLM 네트워크 진단 시제품"}
+  ws_indis106: {e: 2, n: 2, g: 2, m: 3, r: 2, star: 4, why: "26개월 실측으로 모델 5종 비교"}
+  ws_indis109: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "수직 연합학습 실행 전략"}
+  ws_indis110: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "프로그래밍 가능한 캐시 서비스"}
+  ws_indis111: {e: 2, n: 2, g: 1, m: 1, r: 1, star: 2, why: "브라우저 내 연합학습 제안"}
+  ws_indis112: {e: 1, n: 2, g: 2, m: 1, r: 2, star: 2, why: "능동적 연구망 구상"}
+  ws_indis113: {e: 1, n: 2, g: 1, m: 3, r: 2, star: 3, why: "운영 센터 AI 보조 도구"}
+  ws_indis114: {e: 3, n: 3, g: 1, m: 2, r: 2, star: 4, why: "병목이 링크가 아니라 메모리임을 측정"}
+  ws_indis116: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "트래픽 클래스 인지 텔레메트리"}
+  ws_indis117: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "840만 건 기록으로 예측 캐싱"}
+  ws_indis118: {e: 3, n: 2, g: 3, m: 2, r: 1, star: 4, why: "두 연구망 실측으로 연합 학습 비교"}
+  ws_isav102: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "프레임 보간으로 저장 절감"}
+  ws_isav103: {e: 1, n: 1, g: 1, m: 1, r: 1, star: 1, why: "진행 중인 산업 프로젝트"}
+  ws_isav104: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "가우시안과 신경 표현의 혼합 압축"}
+  ws_isav106: {e: 1, n: 2, g: 1, m: 2, r: 1, star: 2, why: "적응형 출력 선택"}
+  ws_isav107: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "디스크 없는 렌더링 파이프라인"}
+  ws_isav110: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "입자 기반 앙상블 통계"}
+  ws_isav111: {e: 3, n: 2, g: 1, m: 1, r: 2, star: 3, why: "남는 CPU로 인시투 처리"}
+  ws_isav112: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "온라인 적응 샘플링"}
+  ws_isav113: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "이미지 전체를 저장해 학습에 사용"}
+  ws_ius101: {e: 3, n: 2, g: 1, m: 2, r: 3, star: 3, why: "지진 긴급 대응 워크플로"}
+  ws_odalt102: {e: 2, n: 2, g: 1, m: 3, r: 3, star: 3, why: "기관 안에 배치한 장애 조사 비서"}
+  ws_p3hpc102: {e: 2, n: 2, g: 1, m: 2, r: 3, star: 3, why: "핵융합 미니앱의 성능 이식성 분석"}
+  ws_p3hpc104: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "그래픽 API 기반 추론 엔진"}
+  ws_p3hpc108: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "성능 차이의 원인을 설명하는 워크플로"}
+  ws_p3hpc112: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "공유 소스 16%, 언어 간 비교"}
+  ws_p3hpc114: {e: 2, n: 2, g: 3, m: 2, r: 2, star: 4, why: "14개 모델을 세 벤더 GPU에서 비교"}
+  ws_p3hpc115: {e: 1, n: 2, g: 2, m: 3, r: 1, star: 3, why: "널리 쓰이는 라이브러리의 개선"}
+  ws_p3hpc116: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "어텐션 커널 이식성 사례 연구"}
+  ws_p3hpc117: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "새 언어의 성능 이식성 평가"}
+  ws_p3hpc127: {e: 3, n: 2, g: 1, m: 2, r: 2, star: 3, why: "포트란 프록시의 다중 노드 GPU 확장"}
+  ws_p3hpc129: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "벡터 엔진 백엔드 추가"}
+  ws_pdsw101: {e: 3, n: 3, g: 2, m: 2, r: 2, star: 4, why: "통신과 입출력이 망을 나눠 쓰는 비용"}
+  ws_pdsw103: {e: 3, n: 3, g: 2, m: 3, r: 2, star: 5, why: "운영 파일시스템 셋에서 작업별 측정 필요를 보임"}
+  ws_pdsw104: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "메모리 내 연산 정렬"}
+  ws_pdsw105: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "실행 중 이동 전략 선택"}
+  ws_pdsw108: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "압축 품질 예측 기반 모델"}
+  ws_pdsw111: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "GPU에서 직접 쓰는 입출력"}
+  ws_pdsw113: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "원격 호출 추적"}
+  ws_pdsw114: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "GPU 인지 HDF5 확장"}
+  ws_pdsw118: {e: 3, n: 2, g: 1, m: 3, r: 2, star: 4, why: "두 리더십 시스템의 출력 설정 평가"}
+  ws_pdsw120: {e: 2, n: 2, g: 2, m: 3, r: 2, star: 4, why: "대규모 저장소 이전 도구"}
+  ws_pdsw125: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "저장 명령의 귀속"}
+  ws_pdswwip101: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "GPU 실행 안에서 전송 시작"}
+  ws_pdswwip102: {e: 1, n: 1, g: 3, m: 3, r: 1, star: 3, why: "저장 시스템 새 버전 진행 보고"}
+  ws_pdswwip103: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "제자리 등록 레이크하우스"}
+  ws_pdswwip104: {e: 1, n: 1, g: 3, m: 3, r: 1, star: 3, why: "벤치마크 단계 추가"}
+  ws_pdswwip105: {e: 1, n: 2, g: 2, m: 1, r: 1, star: 2, why: "메타데이터 유연화"}
+  ws_pdswwip106: {e: 1, n: 3, g: 3, m: 2, r: 2, star: 4, why: "입출력 도구의 유지 가능성 조사"}
+  ws_pdswwip107: {e: 3, n: 3, g: 1, m: 2, r: 3, star: 4, why: "하류 처리로 35에서 6 Gbps로 하락"}
+  ws_pdswwip108: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "카드 위까지 추적"}
+  ws_pdswwip112: {e: 1, n: 2, g: 1, m: 1, r: 2, star: 2, why: "정확성 증거 조사, 진행 중"}
+  ws_pdswwip113: {e: 3, n: 3, g: 2, m: 2, r: 3, star: 4, why: "틀린 답으로 완주하는 낭비를 다룸"}
+  ws_pdswwip114: {e: 1, n: 2, g: 1, m: 1, r: 1, star: 2, why: "진행 중인 작업"}
+  ws_pmbsf107: {e: 2, n: 2, g: 1, m: 2, r: 3, star: 3, why: "중성자 수송 전처리기의 GPU 구현"}
+  ws_pmbsf116: {e: 1, n: 3, g: 1, m: 2, r: 1, star: 3, why: "통신 지연이 메모리 경합을 줄인다는 역설"}
+  ws_pmbsf117: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "동형암호 메모리 벤치마크"}
+  ws_pmbsf121: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "Arm 메시 설계 공간 탐색"}
+  ws_pmbsf122: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "GPU에서 도는 사이클 정확 네트워크 모의"}
+  ws_pmbsf126: {e: 3, n: 2, g: 2, m: 2, r: 3, star: 4, why: "GPU 노드의 남는 CPU 활용"}
+  ws_pmbsf133: {e: 3, n: 2, g: 1, m: 2, r: 3, star: 3, why: "웨이퍼 장치에서 입자 수송 커널 평가"}
+  ws_pmbsf137: {e: 3, n: 3, g: 2, m: 3, r: 2, star: 5, why: "운영 시스템에서 장치 편차 4,800건 실측"}
+  ws_pmbsf138: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "그리드 데이터 관리 모의기"}
+  ws_pmbsf139: {e: 2, n: 1, g: 1, m: 3, r: 2, star: 3, why: "엑사급 시스템 벤치마킹 보고"}
+  ws_pmbsf142: {e: 2, n: 3, g: 3, m: 2, r: 3, star: 4, why: "FP64 에뮬레이션이라는 업계 통념을 검증"}
+  ws_pmbsf145: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "분산 학습의 기호 성능 모델"}
+  ws_pmbsf148: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "성능 분석 LLM 에이전트"}
+  ws_pmbsf156: {e: 1, n: 2, g: 3, m: 2, r: 2, star: 3, why: "신형 CPU를 세 벤더에 걸쳐 비교"}
+  ws_pmbss101: {e: 1, n: 2, g: 3, m: 3, r: 2, star: 4, why: "116개 사이트 7년치 제출 분석"}
+  ws_pmbss103: {e: 3, n: 3, g: 2, m: 3, r: 3, star: 5, why: "신형 GPU가 일률적으로 앞서지 않음"}
+  ws_pmbss105: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "GPU 인지 MPI 모의"}
+  ws_pmbss116: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "CXL-SSD 에뮬레이터"}
+  ws_prot104: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "구간별 계측 조절"}
+  ws_prot105: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "변동의 이유를 보는 추적"}
+  ws_prot106: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "다중 GPU 재생 프로파일링"}
+  ws_prot109: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "벤더 간 계수기 대응"}
+  ws_prot110: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "잡음에 강한 계수기 선택"}
+  ws_prot111: {e: 1, n: 2, g: 3, m: 1, r: 1, star: 3, why: "통합 의미 인터페이스 제안"}
+  ws_prot112: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "수정 없이 텔레메트리를 응용 단계에 맞춤"}
+  ws_prot113: {e: 2, n: 2, g: 3, m: 2, r: 1, star: 4, why: "실행 중 통합 추적"}
+  ws_prot115: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "캐시 미스 원인 분류"}
+  ws_prot116: {e: 3, n: 3, g: 2, m: 2, r: 1, star: 4, why: "저부담 추적의 숨은 부담을 보임"}
+  ws_ross101: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "데이터 위치 인지 배치"}
+  ws_ross102: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "레지스터 단위 장치 노출"}
+  ws_ross103: {e: 1, n: 2, g: 2, m: 1, r: 2, star: 2, why: "복원력을 최적화 문제로 다룸"}
+  ws_ross106: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "버전 인지 수명주기 제어"}
+  ws_ross107: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "코들릿 런타임 확장"}
+  ws_scale101: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "토큰 선별"}
+  ws_scale103: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "부분망 탐색 공간"}
+  ws_scale104: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "기관 안에서 도는 의료 영상 분할"}
+  ws_scale105: {e: 1, n: 2, g: 2, m: 2, r: 3, star: 3, why: "적은 투영으로 단층촬영 복원"}
+  ws_scale106: {e: 2, n: 2, g: 1, m: 2, r: 1, star: 3, why: "밀리미터파 하늘 모의"}
+  ws_scale107: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "가려진 영역 예측"}
+  ws_scale108: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "식물 영상 사전학습"}
+  ws_scc101: {e: 2, n: 1, g: 2, m: 2, r: 2, star: 3, why: "유럽산 하드웨어용 스택"}
+  ws_scc102: {e: 1, n: 1, g: 3, m: 3, r: 2, star: 3, why: "선별 소프트웨어 배포판"}
+  ws_scc103: {e: 1, n: 2, g: 3, m: 3, r: 3, star: 4, why: "여러 나라가 쓰는 연합 배분·정산 플랫폼"}
+  ws_scc104: {e: 1, n: 2, g: 2, m: 2, r: 3, star: 3, why: "공개 관리 플랫폼으로 사이트 통제"}
+  ws_scc105: {e: 3, n: 1, g: 1, m: 3, r: 3, star: 3, why: "일본의 국가 AI 컴퓨팅 정책"}
+  ws_scc106: {e: 1, n: 1, g: 3, m: 3, r: 2, star: 3, why: "유럽 공용 소프트웨어 환경"}
+  ws_scc108: {e: 1, n: 1, g: 1, m: 1, r: 1, star: 1, why: "지원 기관 현황 소개"}
+  ws_sfwm102: {e: 1, n: 2, g: 2, m: 1, r: 1, star: 2, why: "혼합 클라우드 비용 모의"}
+  ws_sfwm104: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "충실도 인지 스케줄링"}
+  ws_sfwm110: {e: 2, n: 2, g: 1, m: 2, r: 1, star: 3, why: "모의 실행 시간 예측"}
+  ws_sfwm111: {e: 1, n: 2, g: 1, m: 3, r: 3, star: 3, why: "슈퍼컴퓨터와 양자 장치 둘의 결합 시연"}
+  ws_sfwm112: {e: 1, n: 2, g: 3, m: 3, r: 3, star: 4, why: "벤더 중립 양자 자원 인터페이스를 여러 스케줄러에서 검증"}
+  ws_sfwm113: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "파울리 연산 라이브러리"}
+  ws_sfwm118: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "20큐비트 실행 정책 비교"}
+  ws_sfwm120: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "하위 문제 880개 비교"}
+  ws_sfwm121: {e: 1, n: 2, g: 3, m: 2, r: 2, star: 3, why: "장치 관리 인터페이스 확장"}
+  ws_sfwm122: {e: 2, n: 2, g: 1, m: 2, r: 1, star: 3, why: "실행 전에 가려내는 시험"}
+  ws_sfwm128: {e: 1, n: 2, g: 2, m: 2, r: 2, star: 3, why: "공개 조율 계층"}
+  ws_sfwm129: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "컴파일 전략 720조합 평가"}
+  ws_shpc101: {e: 1, n: 2, g: 2, m: 2, r: 3, star: 3, why: "민감데이터 환경의 책임 분담"}
+  ws_shpc102: {e: 1, n: 3, g: 2, m: 1, r: 2, star: 3, why: "기관 수준 프라이버시 위험이라는 문제 정의"}
+  ws_shpc104: {e: 3, n: 3, g: 3, m: 2, r: 3, star: 5, why: "과학 코드 300만 줄 퍼징"}
+  ws_shpc105: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "레이블 없는 공격 탐지 척도"}
+  ws_shpc106: {e: 2, n: 3, g: 2, m: 2, r: 2, star: 4, why: "전력 텔레메트리로 워크로드가 드러남"}
+  ws_shpc107: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "암호화 그래프 연산"}
+  ws_ss101: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "시스템 전체 전력 관리"}
+  ws_ss103: {e: 3, n: 3, g: 3, m: 2, r: 3, star: 5, why: "상위 500 시스템의 탄소 분석"}
+  ws_ss104: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "통합 칩의 전력·성능 변화"}
+  ws_ss105: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "층 단위 에너지 모델"}
+  ws_ss106: {e: 1, n: 3, g: 2, m: 1, r: 2, star: 3, why: "폐열의 가치 산정"}
+  ws_ss108: {e: 3, n: 2, g: 1, m: 2, r: 2, star: 3, why: "열유체 대리모델"}
+  ws_ss109: {e: 3, n: 2, g: 1, m: 2, r: 3, star: 3, why: "전자구조 계산의 GPU 클록 선택"}
+  ws_tpw111: {e: 2, n: 2, g: 1, m: 2, r: 3, star: 3, why: "핵연료 전문 에이전트 넷 평가"}
+  ws_tpw112: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "병렬 코드 생성 벤치마크 확장"}
+  ws_tpw115: {e: 1, n: 2, g: 3, m: 2, r: 3, star: 3, why: "연합 AI 준비도 틀"}
+  ws_tpw120: {e: 1, n: 3, g: 3, m: 1, r: 3, star: 3, why: "생성이 신뢰의 기반을 앞질렀다는 진단"}
+  ws_tpw122: {e: 1, n: 2, g: 2, m: 1, r: 3, star: 2, why: "기계가 확인하는 관문"}
+  ws_tpw126: {e: 3, n: 2, g: 1, m: 3, r: 2, star: 4, why: "가속기 12만 7천 개로 사전학습"}
+  ws_tpw130: {e: 1, n: 2, g: 1, m: 2, r: 2, star: 2, why: "우주론 분석 다중 에이전트"}
+  ws_tpw134: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "결정론적 평가기를 둔 설계 에이전트"}
+  ws_tpw136: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "보정된 예측 분포"}
+  ws_tpw139: {e: 3, n: 3, g: 2, m: 3, r: 3, star: 5, why: "운영 중, 실행 무결성 검사로 가짜 결과 차단"}
+  ws_worksa102: {e: 2, n: 1, g: 1, m: 3, r: 1, star: 3, why: "10만 건 189 TB 처리 실적"}
+  ws_worksa103: {e: 1, n: 2, g: 1, m: 1, r: 3, star: 2, why: "핵융합 워크플로 에이전트 구상"}
+  ws_worksa105: {e: 1, n: 2, g: 2, m: 1, r: 3, star: 2, why: "재료 데이터 정비 방법론"}
+  ws_worksa106: {e: 2, n: 3, g: 2, m: 1, r: 3, star: 3, why: "실행되는 수리가 과학적 의미를 바꿀 수 있음"}
+  ws_worksp101: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "메모리 구조 인지 스케줄링"}
+  ws_worksp103: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "검색 우선 워크플로 생성"}
+  ws_worksp105: {e: 3, n: 2, g: 1, m: 3, r: 3, star: 4, why: "보안 체계와 공유 계정의 충돌을 해결"}
+  ws_worksp107: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "분산 합의 스케줄러"}
+  ws_worksp110: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "입력을 검증한 뒤에만 실행"}
+  ws_worksp111: {e: 1, n: 3, g: 3, m: 1, r: 3, star: 3, why: "사이트 사용법을 구조화한 프로파일 제안"}
+  ws_worksp112: {e: 1, n: 2, g: 3, m: 1, r: 2, star: 3, why: "실행 데이터를 재사용 자산으로 보자는 주장"}
+  ws_worksp115: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "혼잡 정점에서 전송 지연"}
+  ws_worksp117: {e: 3, n: 2, g: 1, m: 3, r: 2, star: 4, why: "작업 2,679개 규모의 워크플로 생성"}
+  ws_worksp118: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "워크플로 전 주기 에이전트"}
+  ws_worksp119: {e: 1, n: 2, g: 1, m: 2, r: 2, star: 2, why: "불확실성 정량화 조율 방식 비교"}
+  ws_worksp121: {e: 1, n: 2, g: 2, m: 2, r: 1, star: 3, why: "조건부 그래프 스케줄링"}
+  ws_worksp127: {e: 2, n: 2, g: 2, m: 1, r: 1, star: 3, why: "위험 완화 계약 계층 제안"}
+  ws_worksp128: {e: 3, n: 2, g: 2, m: 2, r: 1, star: 4, why: "LLM과 대리모델 사이의 선택 정책"}
+  ws_worksp131: {e: 3, n: 2, g: 1, m: 2, r: 1, star: 3, why: "자율주행 평가 캠페인 실행"}
+  ws_worksp135: {e: 2, n: 2, g: 2, m: 2, r: 1, star: 3, why: "불연속 읽기 합치기"}
+  ws_worksp142: {e: 2, n: 2, g: 2, m: 2, r: 2, star: 3, why: "실측 기반 메모리 추정"}
+  ws_xloop101: {e: 1, n: 2, g: 2, m: 2, r: 3, star: 3, why: "복원력 있는 실험 연합 구조"}
+  ws_xloop102: {e: 1, n: 1, g: 1, m: 2, r: 2, star: 2, why: "기존 모델을 방사광 CT에 적용"}
+  ws_xloop103: {e: 1, n: 2, g: 2, m: 2, r: 3, star: 3, why: "스트리밍 전송을 실험에 넣는 요건"}
+  ws_xloop105: {e: 1, n: 2, g: 1, m: 2, r: 2, star: 2, why: "검출기 시뮬레이션 다단계 배치"}
+  ws_xloop106: {e: 3, n: 2, g: 2, m: 2, r: 2, star: 4, why: "대리모델 치환 워크플로"}
+  ws_xloop107: {e: 1, n: 2, g: 2, m: 3, r: 3, star: 3, why: "방사광 시설에서 시연한 데이터 파이프라인"}
+  ws_xloop110: {e: 2, n: 2, g: 3, m: 3, r: 3, star: 4, why: "시설 간 공용 서비스 플랫폼"}
+  ws_xloop111: {e: 3, n: 2, g: 2, m: 2, r: 3, star: 4, why: "에지 스트리밍 런타임"}
+  ws_xloop112: {e: 1, n: 3, g: 2, m: 2, r: 3, star: 3, why: "바깥 루프에 빠진 상태 계층을 짚음"}

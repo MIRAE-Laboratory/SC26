@@ -107,6 +107,10 @@
   /* ---- 근거 수준, 용어 풀이, 인쇄 ---- */
   .ev { float: right; font-size: .72em; font-weight: 500; border-radius: 999px; padding: 0 7px; margin-left: 8px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; line-height: 1.7; }
   .ev.a { border-color: var(--c-korea); color: var(--c-korea); } .ev.b { border-color: var(--c-decision); color: var(--c-decision); } .ev.d { border-style: dashed; }
+  .ref .st { font-weight: 600; margin-left: 4px; color: var(--c-trial); font-size: .92em; } .stars { color: var(--c-trial); letter-spacing: 1px; } .stars i { font-style: normal; opacity: .22; }
+  .rate { border-left: 3px solid var(--c-trial); padding: 2px 0 2px 10px; margin: 8px 0; } .tbar { background: var(--chip); border-radius: 4px; height: .7em; } .tbar i { display: block; height: 100%; border-radius: 4px; background: var(--c-decision); }
+  .tier .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } .tier ul.low { opacity: .75; border-top: 1px dashed var(--line); padding-top: 6px; } .tier .crit { margin: 6px 0 10px; } .tier .sec h4 { margin: 14px 0 4px; }
+  @media (max-width: 760px) { .tier .two { grid-template-columns: 1fr; } }
   .ref i { font-style: normal; margin-right: 3px; } .ref.e-num i { color: var(--c-korea); } .ref.e-none { opacity: .7; border: 1px dashed var(--line); background: none; }
   .legend { font-size: .78em; color: var(--muted); margin: 8px 0 0 !important; }
   .g { border-bottom: 1px dotted var(--muted); cursor: help; }
@@ -141,6 +145,7 @@
   .rep .rb { display: block; padding-left: 1.05em; color: color-mix(in srgb, var(--text) 86%, var(--muted)); }
   .rep b.n { color: var(--c); font-weight: 700; }
   .rep .callout { border: 1px solid var(--c-trial); border-left-width: 4px; border-radius: 6px; background: color-mix(in srgb, var(--c-trial) 6%, transparent); padding: 9px 12px; margin: 12px 0; }
+  .tier .callout { border: 1px solid var(--c-trial); border-left-width: 4px; border-radius: 6px; background: color-mix(in srgb, var(--c-trial) 6%, transparent); padding: 4px 14px; margin: 12px 0; } .tier .callout h3 { margin: 8px 0 4px; }
   .rep .callout > b:first-child { color: var(--c-trial); margin-right: 6px; }
   .ev-n { color: var(--c-korea); } .ev-q { color: var(--c-decision); } .ev-0 { color: var(--c-trial); }
   .rep .badge { font-size: .8em; font-weight: 700; color: #fff; background: var(--c); border-radius: 999px; padding: 1px 9px; } :root[data-theme="dark"] .rep .badge { color: #111; }
@@ -355,6 +360,7 @@
       <button data-v="report">고찰 보고서</button>
       <button data-v="slides">슬라이드</button>
       <button data-v="trend">동향 요약</button>
+      <button data-v="tier">별점별 고찰</button>
       <button data-v="debate">쟁점 대조</button>
       <button data-v="onto">검증 온톨로지</button>
       <button data-v="orgp">기관 프로필</button>
@@ -406,7 +412,7 @@
   const CREL = ["addresses", "proposes", "targets"];
 
   // ---------- 1단계: 고찰에 필요한 파일만 먼저 읽고 첫 화면을 그림 ----------
-  let debates = [], numbersX = {};
+  let debates = [], numbersX = {}, ratingsX = { ratings: {}, tiers: [], criteria: [] };
   let schema = {}, manifest, orgs = {}, people = {}, concepts = {}, sessions = [], presentations = [], overview = {}, themes = [], glossary = {}, changelog = [];
   const nodes = new Map(), edges = [], errors = [];
   let valid = [], full = false, cy = null, A = null;            // full: 발표까지 읽음, A: 지식그래프 분석 결과
@@ -464,7 +470,11 @@
   const SRC_KO = { abstract: "초록", talk: "발표", slide: "슬라이드", qa: "질의응답" };
   const nm = (n) => (n.type === "Session" ? sTitle(n) : n.label_ko || n.label || n.id);
   const nodeLink = (id) => { const n = nodes.get(id); return n ? `<span class="link" data-id="${esc(id)}">${esc(n.type === "Session" ? sTitle(n) : n.label_ko ? n.label_ko + " (" + n.label + ")" : n.label)}</span>` : ""; };
-  const refChip = (id) => { const n = nodes.get(id), e = full ? evOf(id) : ""; return n ? `<span class="ref e-${e}" data-id="${esc(id)}">${e ? `<i>${EV_MARK[e]}</i>` : ""}${esc(n.label)}</span>` : ""; };
+  const refChip = (id) => { const n = nodes.get(id), e = full ? evOf(id) : ""; return n ? `<span class="ref e-${e}" data-id="${esc(id)}">${e ? `<i>${EV_MARK[e]}</i>` : ""}${esc(n.label)}${starOf(id) ? `<b class="st">★${starOf(id)}</b>` : ""}</span>` : ""; };
+  const starOf = (id) => (ratingsX.ratings[id] || {}).star || 0;
+  const stars = (n) => `<span class="stars" title="별 ${n}개">${"★".repeat(n)}<i>${"★".repeat(5 - n)}</i></span>`;
+  const rateBox = (id) => { const r = ratingsX.ratings[id]; if (!r) return `<p class="muted">평가: 공개 설명문이 없어 평가하지 않음</p>`;
+    return `<p class="rate">${stars(r.star)} <b>${esc(r.why)}</b><br><small class="muted">${(ratingsX.criteria || []).map((c) => `${esc(c.label)} ${r[c.key]}/3`).join(" · ")} · 한국 연구기관 관련성 ${["", "낮음", "보통", "높음"][r.r]} · <span class="link" data-go="tier">평가 기준</span></small></p>`; };
   const VIEWS = [["decision", "1. 결정 주체와 기준", "누가, 무엇을 근거로 판단하는가"], ["trial", "2. 시행착오와 조건", "무엇이 안 됐고, 어떤 조건에서 됐는가"],
     ["korea", "3. 한국 연구기관으로의 적용", "초록을 바탕으로 한 제안임"], ["extra", "4. 그 밖의 포인트", ""]];
   let panel = null;                                             // 지금 왼쪽에 보이는 목록 화면 (상세에서 돌아갈 곳)
@@ -555,6 +565,7 @@
         `<li><b>대회의 흐름을 알고 싶다</b> ${themes[0] ? `<span class="link" data-sess="theme:${esc(themes[0].id)}">심층 요약</span> · ` : ""}${go("trend", "동향 요약")} · ${go("debate", "쟁점 대조")} · ${go("onto", "검증 온톨로지")}</li>` +
         `<li><b>우리 기관에 적용할 것을 찾는다</b> ${go("plan", "실행 계획표")}</li>` +
         `<li><b>사람과 기관을 찾는다</b> ${go("org", "기관")} · ${go("orgp", "기관 프로필")} · ${go("people", "인물·협력 후보")}</li>` +
+        `<li><b>근거가 단단한 것만 본다</b> ${go("tier", "별점별 고찰")}</li>` +
         `<li><b>인용할 수치가 필요하다</b> ${go("nums", "수치 모음")} · ${go("read", "열람 목록")}</li>` +
         `<li><b>보고하거나 발표해야 한다</b> ${go("report", "고찰 보고서")} · ${go("slides", "슬라이드")}</li>` +
         `<li><b>특정 세션이나 낱말을 찾는다</b> 위의 세션 메뉴와 검색창</li></ul></details>`;
@@ -593,6 +604,7 @@
     const meta = [n.type === "Presentation" && nodes.get(n.session) ? "(" + sNum(n.session) + ")" : "", n.kind, n.date, n.time, n.room].filter(Boolean).join(" · ");
     if (meta) h += `<p class="muted">${esc(meta)}</p>`;
     if (n.type === "Presentation" && full) h += `<p class="muted">근거 수준: ${{ num: "● 수치를 제시함", qual: "○ 수치 없이 방법이나 입장을 설명함", none: "◌ 공개 설명문이 없어 제목만 확인함" }[evOf(id)]}</p>`;
+    if (n.type === "Presentation" && full && Object.keys(ratingsX.ratings).length) h += rateBox(id);
     if (n.summary_ko) h += `<h3>요약</h3><p>${gloss(esc(n.summary_ko))}</p>`;
     if (A && A.cs.has(id)) h += conceptProfile(id);
     if ((n.claims || []).length) h += `<h3>핵심 주장</h3><ul>${n.claims.map((c) => {
@@ -1153,6 +1165,36 @@
       `<div><h3>좌장</h3><p class="note">세션을 조직한 사람임. 그 세션의 발표자 전체와 닿아 있음.</p><ul class="rank">${[...chairOf].sort((a, b) => b[1].length - a[1].length).slice(0, 14).map(([c, ss]) => pl(c, orgsOf(c), ss.map((s) => "(" + sNum(s.id) + ")").join(" "))).join("")}</ul></div></div>`;
   }
   // ---------- 쟁점 대조표와 기관 프로필 ----------
+  let tierMin = 5;
+  function viewTier() {
+    const R = ratingsX.ratings, ids = Object.keys(R).filter((i) => nodes.get(i));
+    if (!ids.length) return `<div class="doc"><h2>별점별 고찰</h2><p class="note">평가 자료(data/ratings.yaml)를 읽지 못했음.</p></div>`;
+    const inT = (i) => (R[i] || {}).star >= tierMin, T = ids.filter(inT), pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+    const cnt = [5, 4, 3, 2, 1].map((k) => ids.filter((i) => R[i].star === k).length), unr = presentations.length - ids.length;
+    const tr = (ratingsX.tiers || []).find((t) => t.min === tierMin);
+    const sOf = (i) => nodes.get(nodes.get(i).session);
+    const tp = topics().map((t) => { const a = ids.filter((i) => topicOf(sOf(i)) === t), b = a.filter(inT); return [t, b.length, a.length]; });
+    const kinds = [["Workshop", "워크숍"], ["Paper", "논문 세션"]].map(([k, l]) => { const a = ids.filter((i) => sOf(i).kind === k), b = a.filter(inT); return [l, b.length, a.length]; });
+    const bar = (l, b, a) => `<tr><td>${esc(l)}</td><td class="nv">${b} / ${a}</td><td style="width:45%"><div class="tbar"><i style="width:${pct(b, a)}%"></i></div></td><td class="nv">${pct(b, a)}%</td></tr>`;
+    const base = T.length / ids.length, gc = new Map();
+    ids.forEach((i) => [...A.pc.get(i).all].forEach((c) => { const g = (nodes.get(c) || {}).group; if (!g) return; const o = gc.get(g) || [0, 0]; o[1]++; if (inT(i)) o[0]++; gc.set(g, o); }));
+    const gl = [...gc].filter(([, o]) => o[1] >= 15).map(([g, o]) => [g, o[0], o[1], o[0] / o[1] / (base || 1)]).sort((a, b) => b[3] - a[3]);
+    const grow = (x) => `<li>${esc(x[0])} <span class="muted">${x[1]} / ${x[2]}건 · 전체 평균의 ${x[3].toFixed(1)}배</span></li>`;
+    const srcs = [["전체 종합", overview.insights || {}], ...sessions.map((s) => ["(" + sNum(s.id) + ")", s.insights || {}])];
+    const per = VIEWS.map(([k, l]) => { let a = 0, b = 0; srcs.forEach(([, ins]) => (ins[k] || []).forEach((o) => { a++; if ((o.refs || []).some(inT)) b++; })); return [l, b, a]; });
+    const ov = VIEWS.map(([k, l]) => { const its = (overview.insights || {})[k] || [], keep = its.filter((o) => (o.refs || []).some(inT)), drop = its.filter((o) => !(o.refs || []).some(inT)); return [k, l, keep, drop]; });
+    const seg = `<div class="seg" id="tier-min">${[[5, "별 다섯만"], [4, "별 넷 이상"], [3, "별 셋 이상"], [1, "평가한 발표 전체"]].map(([m, l]) => `<button data-m="${m}" class="${m === tierMin ? "on" : ""}">${l} <small>${ids.filter((i) => R[i].star >= m).length}</small></button>`).join("")}</div>`;
+    const list = T.slice().sort((a, b) => R[b].star - R[a].star || R[b].r - R[a].r || a.localeCompare(b));
+    return `<div class="doc wide tier"><h2>별점별 고찰</h2><p class="note">발표를 모두 같은 무게로 쓰지 않고, 근거가 단단한 발표만 남겼을 때 고찰이 어떻게 달라지는지 보는 화면임. 발표 ${ids.length}건을 네 축으로 평가해 별점을 매겼고, 공개 설명문이 없는 ${unr}건은 평가하지 않았음. 평가는 초록의 한국어 요약과 핵심 주장만 읽고 내린 한 사람의 판단이며, 발표 현장의 내용이나 논문 본문은 보지 않았음. 연구의 옳고 그름이 아니라 초록에 드러난 근거의 구체성, 신규성, 일반성, 성숙도를 본 것임.</p>` +
+      `<details class="crit"><summary>평가 기준 보기</summary><table class="ctable"><thead><tr><th>축</th><th>1점</th><th>2점</th><th>3점</th></tr></thead><tbody>${(ratingsX.criteria || []).map((c) => `<tr><td><b>${esc(c.label)}</b></td>${c.levels.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="muted">네 축의 합(4~12점)으로 별점을 정함: 11~12점 별 다섯, 9~10점 넷, 7~8점 셋, 5~6점 둘, 4점 하나. 근거의 구체성은 핵심 주장 가운데 숫자가 든 문장 수로 자동 계산하고, 나머지 세 축은 요약을 읽고 매겼음. 한국 연구기관 관련성은 품질과 다른 것이어서 별점에 넣지 않고 따로 표시함. 분포: ${cnt.map((c, k) => `별 ${5 - k}개 ${c}건`).join(", ")}.</p></details>` +
+      `<p>${seg} <button id="print-view">이 화면 인쇄</button></p>` +
+      (tr ? `<section class="callout"><h3>${esc(tr.label)}으로 좁히면 보이는 것</h3><ul>${tr.read.map((x) => `<li>${emph(x)}</li>`).join("")}</ul></section>` : `<p class="muted">평가한 발표 전체를 본 상태임. 위 단추로 범위를 좁히면 달라지는 점이 나옴.</p>`) +
+      `<div class="two"><section><h3>주제별로 남는 발표</h3><table class="ctable"><tbody>${tp.map((x) => bar(...x)).join("")}${kinds.map((x) => bar(...x)).join("")}</tbody></table></section>` +
+      `<section><h3>많이 남는 범주와 빠지는 범주</h3>${tierMin > 1 ? `<p class="muted">개념 범주별로 이 범위에 남는 발표의 비율을 전체 평균(${pct(T.length, ids.length)}%)과 견준 것임.</p><ul>${gl.slice(0, 5).map(grow).join("")}</ul><ul class="low">${gl.slice(-5).map(grow).join("")}</ul>` : `<p class="muted">범위를 좁히면 표시됨.</p>`}</section></div>` +
+      `<h3>이 범위의 발표가 받치는 고찰</h3><table class="ctable"><tbody>${per.map((x) => bar(x[0] + " (전체 종합과 세션별 고찰)", x[1], x[2])).join("")}</tbody></table>` +
+      ov.map(([k, l, keep, drop]) => `<section class="sec v-${k}"><h4>${esc(l)} <small class="muted">전체 종합 ${keep.length + drop.length}개 중 ${keep.length}개가 남음</small></h4><ul>${keep.map((o) => `<li><b>${esc(o.head)}</b> ${(o.refs || []).filter(inT).map(refChip).join("")}</li>`).join("")}</ul>${drop.length ? `<p class="muted">이 범위의 근거가 없는 항목: ${drop.map((o) => esc(o.head)).join(" / ")}</p>` : ""}</section>`).join("") +
+      `<h3>발표 ${T.length}건</h3><table class="ctable"><thead><tr><th>별점</th><th>발표</th><th>판단 근거</th><th>관련성</th></tr></thead><tbody>${list.slice(0, 400).map((i) => { const p = nodes.get(i), r = R[i]; return `<tr><td style="white-space:nowrap">${stars(r.star)}</td><td><span class="link" data-id="${esc(i)}">${esc(p.label)}</span> <span class="muted">(${esc(sNum(p.session))})</span></td><td>${esc(r.why)}</td><td>${["", "낮음", "보통", "높음"][r.r]}</td></tr>`; }).join("")}</tbody></table></div>`;
+  }
   function viewDebate() {
     return `<div class="doc wide"><h2>쟁점 대조표</h2><p class="note">같은 질문에 발표들이 서로 다른 결과를 낸 곳 ${debates.length}가지를 나란히 놓은 것임. 초록을 읽고 정리한 대비이며 발표자들이 서로를 반박한 것은 아님. 조건이 다른 실험을 맞세운 경우가 많으므로 "차이를 읽는 법"을 함께 볼 것. 내용은 <code>data/debates.yaml</code>에 있음.</p><p><button id="print-view">이 화면 인쇄</button></p>` +
       debates.map((d, i) => `<section class="deb"><h3>${i + 1}. ${esc(d.question)}</h3><div class="sides">${(d.sides || []).map((s, k) => `<div class="side s${k}"><p class="sl">${esc(s.label)} <small>${evBadge(s.refs)}</small></p><p>${emph(s.text || "")}</p><p>${(s.refs || []).map(refChip).join("")}</p></div>`).join("")}</div>${d.read ? `<p class="rd"><b>차이를 읽는 법</b> ${emph(d.read)}</p>` : ""}</section>`).join("") + `</div>`;
@@ -1262,7 +1304,7 @@
       sec("어느 발표에도 쓰이지 않은 개념", "지워도 되는 후보임.", unused, (n) => `<li>${nodeLink(n.id)}</li>`) +
       sec("소속이 없는 인물", "공개 페이지에 소속이 없거나 페이지를 읽지 못한 경우임. 기관·저자 보기에서 빠짐.", noOrg, (n) => `<li>${nodeLink(n.id)}</li>`);
   }
-  const RVIEWS = { heat: viewHeat, pm: viewPM, bridge: viewBridge, org: viewOrg, check: viewCheck, report: viewReport, slides: viewSlides, trend: viewTrend, read: viewRead, export: viewExport, plan: viewPlan, nums: viewNums, cmap: viewCmap, people: viewPeople, debate: viewDebate, orgp: viewOrgProfile, onto: viewOnto };
+  const RVIEWS = { heat: viewHeat, pm: viewPM, bridge: viewBridge, org: viewOrg, check: viewCheck, report: viewReport, slides: viewSlides, trend: viewTrend, read: viewRead, export: viewExport, plan: viewPlan, nums: viewNums, cmap: viewCmap, people: viewPeople, tier: viewTier, debate: viewDebate, orgp: viewOrgProfile, onto: viewOnto };
   const lastIn = {};
   function syncTabs() {
     const cur = document.querySelector(`#tabs [data-v="${curView}"]`), g = cur ? cur.parentNode.dataset.g : "an";
@@ -1297,6 +1339,8 @@
     if (wh) { netWho = wh.dataset.who; curView = "people"; return renderView(); }
     const op = e.target.closest("[data-orgp]");
     if (op) { orgSel = op.dataset.orgp; curView = "orgp"; return renderView(); }
+    const tmd = e.target.closest("#tier-min button");
+    if (tmd) { tierMin = +tmd.dataset.m; return renderView(); }
     const pmd = e.target.closest("#plan-mode button");
     if (pmd) { planMode = pmd.dataset.m; return renderView(); }
     if (e.target.id === "present") return present(0);
@@ -1678,12 +1722,13 @@
   // ---------- 2단계: 발표·개념·인물을 읽어 지식그래프를 완성하고 분석 보기를 채움 ----------
   const dataReady = (async () => {
     const rest = core ? await loadJson("data/" + manifest.bundle.rest) : null;
-    if (rest) { schema = core.schema; ({ orgs, people, concepts, presentations } = rest); debates = rest.debates || []; numbersX = rest.numbers || {}; }
+    if (rest) { schema = core.schema; ({ orgs, people, concepts, presentations } = rest); debates = rest.debates || []; numbersX = rest.numbers || {}; if (rest.ratings && rest.ratings.ratings) ratingsX = rest.ratings; }
     else {
       [schema, orgs, people, concepts] = await Promise.all(["schema.yaml", "data/orgs.yaml", "data/people.yaml", "data/concepts.yaml"].map(loadYaml));
       presentations = await Promise.all((manifest.presentations || []).map((f) => loadYaml("data/" + f)));
       if (manifest.debates) debates = (await loadYaml("data/" + manifest.debates)).debates || [];
       if (manifest.numbers) numbersX = await loadYaml("data/" + manifest.numbers);
+      if (manifest.ratings) ratingsX = await loadYaml("data/" + manifest.ratings);
     }
     for (const [id, name] of Object.entries(orgs)) addNode(id, "Organization", { label: name });
     for (const [id, p] of Object.entries(people)) { addNode(id, "Person", { label: p.name }); (p.orgs || []).forEach((o) => addEdge(id, "affiliatedWith", o)); }

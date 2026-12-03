@@ -32,10 +32,11 @@ sessions = [load(D / f) for f in man["sessions"]]
 pres = [load(D / f) for f in man["presentations"]]
 debates = (load(D / man["debates"]).get("debates") or []) if man.get("debates") else []
 numx = load(D / man["numbers"]) if man.get("numbers") else {}
+rat = load(D / man["ratings"]) if man.get("ratings") else {}
 orgs, people, concepts = load(D / "orgs.yaml"), load(D / "people.yaml"), load(D / "concepts.yaml")
 
 dump(D / "bundle-core.json", dict(schema=schema, overview=overview, themes=themes, sessions=sessions, glossary=glossary, changelog=changelog))
-dump(D / "bundle-rest.json", dict(orgs=orgs, people=people, concepts=concepts, presentations=pres, debates=debates, numbers=numx))
+dump(D / "bundle-rest.json", dict(orgs=orgs, people=people, concepts=concepts, presentations=pres, debates=debates, numbers=numx, ratings=rat))
 if man.get("bundle") != {"core": "bundle-core.json", "rest": "bundle-rest.json"}:
     t = (D / "manifest.yaml").read_text(encoding="utf-8")
     t = re.sub(r"^bundle:.*\n(?:[ \t]+.*\n)*", "", t, flags=re.M)
@@ -141,6 +142,7 @@ nC = sum(len(v or {}) for v in concepts.values())
 | `insights.csv` | 고찰 {len(rows)}개. 출처(전체 종합, 심층 요약, 세션), 관점, 요지(`head`), 풀이(`text`), 근거 발표 id(`refs`, 공백 구분), 실행 단계, 영역, 선행 조건 | "무엇을 배울 수 있나", "우리 기관에 어떻게 적용하나" 같은 질문 |
 | `numbers.csv` | 수치가 든 주장 문장을 무엇이(`what`), 얼마나(`numbers`), 어떤 조건에서(`condition`)로 나눈 표 | 정량 근거를 찾는 질문 |
 | `debates.csv` | 같은 질문에 발표들이 다른 결과를 낸 쟁점. 입장별 요약과 근거 발표, 차이를 읽는 법 | "의견이 갈리는 곳은?" 같은 질문. 정리한 사람의 대비이며 발표자 간 반박이 아님 |
+| `ratings.csv` | 발표별 별점(1~5)과 네 축 점수(근거의 구체성, 신규성, 일반성, 성숙도), 한국 연구기관 관련성, 판단 근거 한 줄. 초록 요약만 읽은 1인 판단 | "근거가 단단한 발표만" 같은 선별 |
 | `nodes.csv`, `edges.csv` | 노드 {len(nodes)}개와 관계 {len(edges)}개 | 표 계산, 그래프 분석 |
 | `graph.jsonld` | 같은 그래프의 JSON-LD | RDF 저장소, SPARQL |
 | `queries.md` | 예시 질의 | 아래 질문 유형의 구현 예 |
@@ -287,6 +289,11 @@ SELECT ?title WHERE { ?p a s:Presentation ; s:evidence "num" ; rdfs:label ?title
 ```
 """, encoding="utf-8")
 
+with open(X / "ratings.csv", "w", newline="", encoding="utf-8-sig") as f:
+    w = csv.writer(f); w.writerow(["presentation_id", "presentation", "session", "stars", "evidence", "novelty", "generality", "maturity", "relevance_kr", "reason", "url"])
+    pm = {p["id"]: p for p in pres}
+    for k, v in sorted((rat.get("ratings") or {}).items(), key=lambda x: (-x[1]["star"], x[0])):
+        w.writerow([k, pm[k]["label"], pm[k]["session"], v["star"], v["e"], v["n"], v["g"], v["m"], v["r"], v["why"], pm[k].get("url", "")])
 with open(X / "debates.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f); w.writerow(["question", "side", "text", "refs", "how_to_read"])
     for d in debates:
