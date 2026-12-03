@@ -7,6 +7,7 @@ changelog: changelog.yaml
 debates: debates.yaml
 numbers: numbers.yaml
 ratings: ratings.yaml
+decisions: decisions.yaml
 sessions:
   - sessions/sess126.yaml
   - sessions/sess114.yaml

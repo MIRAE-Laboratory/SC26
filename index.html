@@ -107,6 +107,10 @@
   /* ---- 근거 수준, 용어 풀이, 인쇄 ---- */
   .ev { float: right; font-size: .72em; font-weight: 500; border-radius: 999px; padding: 0 7px; margin-left: 8px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; line-height: 1.7; }
   .ev.a { border-color: var(--c-korea); color: var(--c-korea); } .ev.b { border-color: var(--c-decision); color: var(--c-decision); } .ev.d { border-style: dashed; }
+  .conf { display: inline-block; font-size: .78em; font-weight: 600; border-radius: 999px; padding: 1px 9px; border: 1px solid var(--line); white-space: nowrap; } .conf.c3 { color: var(--c-korea); border-color: var(--c-korea); } .conf.c2 { color: var(--c-decision); border-color: var(--c-decision); } .conf.c1, .conf.c0 { color: var(--c-trial); border-color: var(--c-trial); } .conf.cx { color: var(--c-extra); border-color: var(--c-extra); }
+  .dcard { border: 1px solid var(--line); border-left: 4px solid var(--c-decision); border-radius: 8px; padding: 6px 16px 10px; margin: 14px 0; break-inside: avoid; } .dcard h3 { margin: 8px 0 4px; } .dcard h4 { margin: 12px 0 2px; font-size: .86em; color: var(--muted); } .dcard .ans { font-size: 1.08em; font-weight: 600; margin: 4px 0 6px; }
+  .dcard .qn { display: inline-block; min-width: 1.5em; text-align: center; margin-right: 8px; border-radius: 50%; background: var(--c-decision); color: #fff; font-size: .8em; line-height: 1.5em; } .dcard .myth { background: var(--chip); border-radius: 6px; padding: 4px 10px; text-decoration: none; } .dcard .myth b { color: var(--c-trial); margin-right: 6px; } .dcard ul.chk { list-style: "☐  "; margin: 2px 0; }
+  .dec .aud h3 { margin: 18px 0 4px; } .dec .aud-h { border-left: 3px solid var(--c-decision); padding-left: 10px; }
   .ref .st { font-weight: 600; margin-left: 4px; color: var(--c-trial); font-size: .92em; } .stars { color: var(--c-trial); letter-spacing: 1px; } .stars i { font-style: normal; opacity: .22; }
   .rate { border-left: 3px solid var(--c-trial); padding: 2px 0 2px 10px; margin: 8px 0; } .tbar { background: var(--chip); border-radius: 4px; height: .7em; } .tbar i { display: block; height: 100%; border-radius: 4px; background: var(--c-decision); }
   .tier .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } .tier ul.low { opacity: .75; border-top: 1px dashed var(--line); padding-top: 6px; } .tier .crit { margin: 6px 0 10px; } .tier .sec h4 { margin: 14px 0 4px; }
@@ -357,6 +361,7 @@
       <button data-v="graph">관계 그래프</button>
     </div>
     <div class="tr" data-g="doc">
+      <button data-v="decide">결정 카드</button>
       <button data-v="report">고찰 보고서</button>
       <button data-v="slides">슬라이드</button>
       <button data-v="trend">동향 요약</button>
@@ -412,7 +417,7 @@
   const CREL = ["addresses", "proposes", "targets"];
 
   // ---------- 1단계: 고찰에 필요한 파일만 먼저 읽고 첫 화면을 그림 ----------
-  let debates = [], numbersX = {}, ratingsX = { ratings: {}, tiers: [], criteria: [] };
+  let debates = [], numbersX = {}, ratingsX = { ratings: {}, tiers: [], criteria: [] }, decisionsX = { audiences: [], cards: [] };
   let schema = {}, manifest, orgs = {}, people = {}, concepts = {}, sessions = [], presentations = [], overview = {}, themes = [], glossary = {}, changelog = [];
   const nodes = new Map(), edges = [], errors = [];
   let valid = [], full = false, cy = null, A = null;            // full: 발표까지 읽음, A: 지식그래프 분석 결과
@@ -565,6 +570,7 @@
         `<li><b>대회의 흐름을 알고 싶다</b> ${themes[0] ? `<span class="link" data-sess="theme:${esc(themes[0].id)}">심층 요약</span> · ` : ""}${go("trend", "동향 요약")} · ${go("debate", "쟁점 대조")} · ${go("onto", "검증 온톨로지")}</li>` +
         `<li><b>우리 기관에 적용할 것을 찾는다</b> ${go("plan", "실행 계획표")}</li>` +
         `<li><b>사람과 기관을 찾는다</b> ${go("org", "기관")} · ${go("orgp", "기관 프로필")} · ${go("people", "인물·협력 후보")}</li>` +
+        `<li><b>결정을 앞두고 있다</b> ${go("decide", "결정 카드")} <small class="muted">· 독자별 질문과 결론, 근거</small></li>` +
         `<li><b>근거가 단단한 것만 본다</b> ${go("tier", "별점별 고찰")}</li>` +
         `<li><b>인용할 수치가 필요하다</b> ${go("nums", "수치 모음")} · ${go("read", "열람 목록")}</li>` +
         `<li><b>보고하거나 발표해야 한다</b> ${go("report", "고찰 보고서")} · ${go("slides", "슬라이드")}</li>` +
@@ -1165,6 +1171,32 @@
       `<div><h3>좌장</h3><p class="note">세션을 조직한 사람임. 그 세션의 발표자 전체와 닿아 있음.</p><ul class="rank">${[...chairOf].sort((a, b) => b[1].length - a[1].length).slice(0, 14).map(([c, ss]) => pl(c, orgsOf(c), ss.map((s) => "(" + sNum(s.id) + ")").join(" "))).join("")}</ul></div></div>`;
   }
   // ---------- 쟁점 대조표와 기관 프로필 ----------
+  let decAud = "all";
+  const orgsOfPres = (i) => new Set(((nodes.get(i) || {}).authors || []).flatMap((a) => (people[a] || {}).orgs || []));
+  function confOf(c) {
+    const strong = (c.support || []).filter((i) => starOf(i) >= 4), groups = [];
+    strong.forEach((i) => { const o = orgsOfPres(i); const hit = groups.filter((g) => [...o].some((x) => g.has(x))); const m = new Set(o.size ? o : [i]); hit.forEach((g) => { g.forEach((x) => m.add(x)); groups.splice(groups.indexOf(g), 1); }); groups.push(m); });
+    const n = groups.length, lv = c.kind === "synthesis" ? 1 : n >= 3 ? 3 : n === 2 ? 2 : n === 1 ? 1 : 0;
+    return { lv, n, strong: strong.length, label: c.kind === "synthesis" ? "여러 발표를 엮은 제안" : ["제안 수준", "한 기관의 근거", "두 기관의 근거", "여러 기관의 근거"][lv] };
+  }
+  function viewDecide() {
+    const D = decisionsX, auds = D.audiences || [], cards = D.cards || [];
+    if (!cards.length) return `<div class="doc"><h2>결정 카드</h2><p class="note">결정 카드 자료(data/decisions.yaml)를 읽지 못했음.</p></div>`;
+    const seg = `<div class="seg" id="dec-aud">${[["all", "한 장 요약"], ...auds.map((a) => [a.id, a.label])].map(([m, l]) => `<button data-m="${m}" class="${m === decAud ? "on" : ""}">${esc(l)}</button>`).join("")}</div>`;
+    const badge = (c) => { const k = confOf(c); return `<span class="conf c${k.lv}" data-tip="별 넷 이상인 근거 발표 ${k.strong}건, 서로 다른 기관 묶음 ${k.n}개">${esc(k.label)}</span>${c.counter ? ` <span class="conf cx">반대 근거 있음</span>` : ""}`; };
+    const intro = `<p class="note">자료를 훑는 화면이 아니라, 앞둔 결정에서 출발하는 화면임. 질문마다 결론을 먼저 적고, 그 결론을 받치는 발표와 반대되는 발표, 우리 기관에서 먼저 확인할 것을 붙였음. 결론과 풀이는 공개 초록의 요약을 엮어 쓴 것이며 발표 현장이나 논문 본문은 보지 않았음. 확신 수준은 별 넷 이상인 근거 발표가 서로 다른 기관 몇 곳에서 나왔는지로 자동 계산함. 여러 기관이 같은 실험을 되풀이했다는 뜻이 아니라, 같은 방향을 가리키는 근거가 여러 곳에서 나왔다는 뜻임. 인용하기 전에 근거 발표의 원문을 확인해야 함.</p>`;
+    if (decAud === "all") return `<div class="doc wide dec"><h2>결정 카드</h2>${intro}<p>${seg} <button id="print-view">이 화면 인쇄</button></p>` +
+      auds.map((a) => `<section class="aud"><h3>${esc(a.label)} <small class="muted">${esc(a.who)} · ${esc(a.asks)}</small></h3><table class="ctable"><tbody>${cards.filter((c) => c.audience === a.id).map((c) => `<tr><td style="width:30%"><b>${esc(c.question)}</b></td><td>${emph(c.answer)}</td><td style="width:11em">${badge(c)}</td></tr>`).join("")}</tbody></table></section>`).join("") + `</div>`;
+    const a = auds.find((x) => x.id === decAud) || auds[0];
+    return `<div class="doc wide dec"><h2>결정 카드</h2>${intro}<p>${seg} <button id="print-view">이 화면 인쇄</button></p><p class="aud-h"><b>${esc(a.label)}</b> <span class="muted">${esc(a.who)}</span><br>${esc(a.asks)}</p>` +
+      cards.filter((c) => c.audience === a.id).map((c, k) => `<article class="dcard"><h3><span class="qn">${k + 1}</span>${esc(c.question)}</h3>
+        <p class="ans">${emph(c.answer)}</p><p>${badge(c)}</p>
+        ${c.myth ? `<p class="myth"><b>흔한 통념</b> ${esc(c.myth)}</p>` : ""}
+        <p>${emph(c.why || "")}</p>
+        <h4>받치는 근거</h4><p>${(c.support || []).slice().sort((x, y) => starOf(y) - starOf(x)).map(refChip).join("")}</p>
+        ${c.counter ? `<h4>반대되거나 조건이 붙는 근거</h4><p>${emph(c.counter.text)}<br>${(c.counter.refs || []).map(refChip).join("")}</p>` : `<p class="muted">반대되는 근거는 이 자료에서 찾지 못했음. 없다는 뜻이 아니라 수록한 세션 안에 없다는 뜻임.</p>`}
+        ${(c.check || []).length ? `<h4>우리 기관에서 먼저 확인할 것</h4><ul class="chk">${c.check.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</article>`).join("") + `</div>`;
+  }
   let tierMin = 5;
   function viewTier() {
     const R = ratingsX.ratings, ids = Object.keys(R).filter((i) => nodes.get(i));
@@ -1304,7 +1336,7 @@
       sec("어느 발표에도 쓰이지 않은 개념", "지워도 되는 후보임.", unused, (n) => `<li>${nodeLink(n.id)}</li>`) +
       sec("소속이 없는 인물", "공개 페이지에 소속이 없거나 페이지를 읽지 못한 경우임. 기관·저자 보기에서 빠짐.", noOrg, (n) => `<li>${nodeLink(n.id)}</li>`);
   }
-  const RVIEWS = { heat: viewHeat, pm: viewPM, bridge: viewBridge, org: viewOrg, check: viewCheck, report: viewReport, slides: viewSlides, trend: viewTrend, read: viewRead, export: viewExport, plan: viewPlan, nums: viewNums, cmap: viewCmap, people: viewPeople, tier: viewTier, debate: viewDebate, orgp: viewOrgProfile, onto: viewOnto };
+  const RVIEWS = { heat: viewHeat, pm: viewPM, bridge: viewBridge, org: viewOrg, check: viewCheck, report: viewReport, slides: viewSlides, trend: viewTrend, read: viewRead, export: viewExport, plan: viewPlan, nums: viewNums, cmap: viewCmap, people: viewPeople, decide: viewDecide, tier: viewTier, debate: viewDebate, orgp: viewOrgProfile, onto: viewOnto };
   const lastIn = {};
   function syncTabs() {
     const cur = document.querySelector(`#tabs [data-v="${curView}"]`), g = cur ? cur.parentNode.dataset.g : "an";
@@ -1339,6 +1371,8 @@
     if (wh) { netWho = wh.dataset.who; curView = "people"; return renderView(); }
     const op = e.target.closest("[data-orgp]");
     if (op) { orgSel = op.dataset.orgp; curView = "orgp"; return renderView(); }
+    const dmd = e.target.closest("#dec-aud button");
+    if (dmd) { decAud = dmd.dataset.m; return renderView(); }
     const tmd = e.target.closest("#tier-min button");
     if (tmd) { tierMin = +tmd.dataset.m; return renderView(); }
     const pmd = e.target.closest("#plan-mode button");
@@ -1722,13 +1756,14 @@
   // ---------- 2단계: 발표·개념·인물을 읽어 지식그래프를 완성하고 분석 보기를 채움 ----------
   const dataReady = (async () => {
     const rest = core ? await loadJson("data/" + manifest.bundle.rest) : null;
-    if (rest) { schema = core.schema; ({ orgs, people, concepts, presentations } = rest); debates = rest.debates || []; numbersX = rest.numbers || {}; if (rest.ratings && rest.ratings.ratings) ratingsX = rest.ratings; }
+    if (rest) { schema = core.schema; ({ orgs, people, concepts, presentations } = rest); debates = rest.debates || []; numbersX = rest.numbers || {}; if (rest.ratings && rest.ratings.ratings) ratingsX = rest.ratings; if (rest.decisions && rest.decisions.cards) decisionsX = rest.decisions; }
     else {
       [schema, orgs, people, concepts] = await Promise.all(["schema.yaml", "data/orgs.yaml", "data/people.yaml", "data/concepts.yaml"].map(loadYaml));
       presentations = await Promise.all((manifest.presentations || []).map((f) => loadYaml("data/" + f)));
       if (manifest.debates) debates = (await loadYaml("data/" + manifest.debates)).debates || [];
       if (manifest.numbers) numbersX = await loadYaml("data/" + manifest.numbers);
       if (manifest.ratings) ratingsX = await loadYaml("data/" + manifest.ratings);
+      if (manifest.decisions) decisionsX = await loadYaml("data/" + manifest.decisions);
     }
     for (const [id, name] of Object.entries(orgs)) addNode(id, "Organization", { label: name });
     for (const [id, p] of Object.entries(people)) { addNode(id, "Person", { label: p.name }); (p.orgs || []).forEach((o) => addEdge(id, "affiliatedWith", o)); }
