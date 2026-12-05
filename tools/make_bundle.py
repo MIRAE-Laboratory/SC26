@@ -34,10 +34,11 @@ debates = (load(D / man["debates"]).get("debates") or []) if man.get("debates") 
 numx = load(D / man["numbers"]) if man.get("numbers") else {}
 rat = load(D / man["ratings"]) if man.get("ratings") else {}
 dec = load(D / man["decisions"]) if man.get("decisions") else {}
+jour = load(D / man["journey"]) if man.get("journey") else {}
 orgs, people, concepts = load(D / "orgs.yaml"), load(D / "people.yaml"), load(D / "concepts.yaml")
 
 dump(D / "bundle-core.json", dict(schema=schema, overview=overview, themes=themes, sessions=sessions, glossary=glossary, changelog=changelog))
-dump(D / "bundle-rest.json", dict(orgs=orgs, people=people, concepts=concepts, presentations=pres, debates=debates, numbers=numx, ratings=rat, decisions=dec))
+dump(D / "bundle-rest.json", dict(orgs=orgs, people=people, concepts=concepts, presentations=pres, debates=debates, numbers=numx, ratings=rat, decisions=dec, journey=jour))
 if man.get("bundle") != {"core": "bundle-core.json", "rest": "bundle-rest.json"}:
     t = (D / "manifest.yaml").read_text(encoding="utf-8")
     t = re.sub(r"^bundle:.*\n(?:[ \t]+.*\n)*", "", t, flags=re.M)
@@ -292,11 +293,11 @@ SELECT ?title WHERE { ?p a s:Presentation ; s:evidence "num" ; rdfs:label ?title
 """, encoding="utf-8")
 
 with open(X / "decisions.csv", "w", newline="", encoding="utf-8-sig") as f:
-    w = csv.writer(f); w.writerow(["id", "audience", "question", "answer", "why", "myth", "support", "counter", "counter_refs", "check"])
+    w = csv.writer(f); w.writerow(["id", "audience", "question", "answer", "why", "myth", "support", "counter", "counter_refs", "check", "hold", "watch"])
     al = {a["id"]: a["label"] for a in dec.get("audiences") or []}
     for c in dec.get("cards") or []:
         ct = c.get("counter") or {}
-        w.writerow([c["id"], al.get(c["audience"], c["audience"]), c["question"], c["answer"], c.get("why", ""), c.get("myth", ""), " ".join(c.get("support") or []), ct.get("text", ""), " ".join(ct.get("refs") or []), " / ".join(c.get("check") or [])])
+        w.writerow([c["id"], al.get(c["audience"], c["audience"]), c["question"], c["answer"], c.get("why", ""), c.get("myth", ""), " ".join(c.get("support") or []), ct.get("text", ""), " ".join(ct.get("refs") or []), " / ".join(c.get("check") or []), c.get("hold", ""), " / ".join(c.get("watch") or [])])
 with open(X / "ratings.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f); w.writerow(["presentation_id", "presentation", "session", "stars", "evidence", "novelty", "generality", "maturity", "relevance_kr", "reason", "url"])
     pm = {p["id"]: p for p in pres}
