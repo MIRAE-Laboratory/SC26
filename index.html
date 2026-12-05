@@ -116,6 +116,14 @@
   .jcard tr.ju th { color: var(--c-decision); } .jcard tr.ja th { color: var(--c-korea); } .jcard tr.jv th { color: var(--c-trial); } .jcard tr.jr td { font-weight: 600; } .dcard .evk { font-size: .86em; margin-top: 2px; } .dcard .hw { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; border-top: 1px dashed var(--line); margin-top: 10px; } .dcard .hw p, .dcard .hw ul { margin: 2px 0; font-size: .94em; } .dcard .hw ul { padding-left: 1.2em; }
   @media (max-width: 760px) { .dcard .hw { grid-template-columns: 1fr; } }
   @media (max-width: 760px) { .jcard th { white-space: normal; width: 6.5em; } }
+  .ask { max-width: 46em; } .askaud { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .askaud button { text-align: left; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 3px; font: inherit; } .askaud button:hover { border-color: var(--c-decision); } .askaud b { font-size: 1.08em; color: var(--c-decision); } .askaud span { font-size: .84em; color: var(--muted); } .askaud small { font-size: .9em; } .askaud i { font-style: normal; font-size: .8em; color: var(--muted); margin-top: 4px; }
+  .askbar { height: 5px; background: var(--chip); border-radius: 3px; margin: 2px 0 14px; } .askbar i { display: block; height: 100%; border-radius: 3px; background: var(--c-decision); transition: width .2s; }
+  .askq { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: var(--panel); } .askq .lab, .askhint .lab { font-size: .78em; font-weight: 700; color: var(--muted); margin: 0 0 2px; letter-spacing: .02em; } .askq .lab.q { color: var(--c-decision); margin-top: 16px; } .askq .scene { margin: 0; } .askq .qq { font-size: 1.22em; font-weight: 700; line-height: 1.5; margin: 2px 0 14px; }
+  .askopt { display: grid; gap: 8px; } .askopt button { text-align: left; padding: 11px 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--text); cursor: pointer; font: inherit; } .askopt button:hover { border-color: var(--c-decision); } .askopt button.on { border-color: var(--c-decision); background: color-mix(in srgb, var(--c-decision) 9%, transparent); font-weight: 600; }
+  .askhint { border-top: 1px dashed var(--line); margin-top: 16px; padding-top: 12px; } .askhint .found { color: var(--c-korea); font-weight: 600; } .askbtn { margin-top: 14px; } .askbtn button[disabled] { opacity: .45; cursor: default; }
+  .asktake { border: 1px solid var(--line); border-left: 4px solid var(--c-korea); border-radius: 10px; padding: 6px 18px 12px; } .asktake h4 { margin: 14px 0 2px; } .asktake li { margin: 10px 0; } .asktake .fill { font-size: .9em; color: var(--muted); margin-top: 4px; } .asktake .fill u { display: inline-block; width: 16em; max-width: 60%; border-bottom: 1px solid var(--muted); text-decoration: none; height: 1.1em; vertical-align: bottom; }
+  @media (max-width: 760px) { .askaud { grid-template-columns: 1fr; } .askq .qq { font-size: 1.1em; } }
+  @media print { .askbtn, #ask-msg { display: none; } }
   .conf { display: inline-block; font-size: .78em; font-weight: 600; border-radius: 999px; padding: 1px 9px; border: 1px solid var(--line); white-space: nowrap; } .conf.c3 { color: var(--c-korea); border-color: var(--c-korea); } .conf.c2 { color: var(--c-decision); border-color: var(--c-decision); } .conf.c1, .conf.c0 { color: var(--c-trial); border-color: var(--c-trial); } .conf.cx { color: var(--c-extra); border-color: var(--c-extra); }
   .dcard { border: 1px solid var(--line); border-left: 4px solid var(--c-decision); border-radius: 8px; padding: 6px 16px 10px; margin: 14px 0; break-inside: avoid; } .dcard h3 { margin: 8px 0 4px; } .dcard h4 { margin: 12px 0 2px; font-size: .86em; color: var(--muted); } .dcard .ans { font-size: 1.08em; font-weight: 600; margin: 4px 0 6px; }
   .dcard .qn { display: inline-block; min-width: 1.5em; text-align: center; margin-right: 8px; border-radius: 50%; background: var(--c-decision); color: #fff; font-size: .8em; line-height: 1.5em; } .dcard .myth { background: var(--chip); border-radius: 6px; padding: 4px 10px; text-decoration: none; } .dcard .myth b { color: var(--c-trial); margin-right: 6px; } .dcard ul.chk { list-style: "☐  "; margin: 2px 0; }
@@ -372,6 +380,7 @@
     </div>
     <div class="tr" data-g="doc">
       <button data-v="decide">결정 카드</button>
+      <button data-v="ask">기관에 던지는 질문</button>
       <button data-v="report">고찰 보고서</button>
       <button data-v="slides">슬라이드</button>
       <button data-v="trend">동향 요약</button>
@@ -428,7 +437,7 @@
   const CREL = ["addresses", "proposes", "targets"];
 
   // ---------- 1단계: 고찰에 필요한 파일만 먼저 읽고 첫 화면을 그림 ----------
-  let debates = [], numbersX = {}, ratingsX = { ratings: {}, tiers: [], criteria: [] }, decisionsX = { audiences: [], cards: [] }, journeyX = { steps: [] };
+  let debates = [], numbersX = {}, ratingsX = { ratings: {}, tiers: [], criteria: [] }, decisionsX = { audiences: [], cards: [] }, journeyX = { steps: [] }, questionsX = { options: [], questions: [] };
   let schema = {}, manifest, orgs = {}, people = {}, concepts = {}, sessions = [], presentations = [], overview = {}, themes = [], glossary = {}, changelog = [];
   const nodes = new Map(), edges = [], errors = [];
   let valid = [], full = false, cy = null, A = null;            // full: 발표까지 읽음, A: 지식그래프 분석 결과
@@ -581,6 +590,7 @@
         `<li><b>대회의 흐름을 알고 싶다</b> ${themes[0] ? `<span class="link" data-sess="theme:${esc(themes[0].id)}">심층 요약</span> · ` : ""}${go("trend", "동향 요약")} · ${go("debate", "쟁점 대조")} · ${go("onto", "검증 온톨로지")}</li>` +
         `<li><b>우리 기관에 적용할 것을 찾는다</b> ${go("plan", "실행 계획표")}</li>` +
         `<li><b>사람과 기관을 찾는다</b> ${go("org", "기관")} · ${go("orgp", "기관 프로필")} · ${go("people", "인물·협력 후보")}</li>` +
+        `<li><b>우리 기관의 출발점을 찾고 싶다</b> ${go("ask", "기관에 던지는 질문")} <small class="muted">· 답하려다 막히는 곳 찾기</small></li>` +
         `<li><b>결정을 앞두고 있다</b> ${go("decide", "결정 카드")} <small class="muted">· 독자별 질문과 결론, 근거</small></li>` +
         `<li><b>문제, 기법, 대상의 관계를 그림으로 본다</b> ${go("layers", "계층 그래프")}</li>` +
         `<li><b>근거가 단단한 것만 본다</b> ${go("tier", "별점별 고찰")}</li>` +
@@ -1191,6 +1201,31 @@
       `<ol class="jflow">${st.map((x, i) => `<li><a href="#j-${esc(x.id)}" data-j="${esc(x.id)}"><b>${i + 1}</b>${esc(x.title)}</a></li>`).join("")}</ol>` +
       st.map((x, i) => `<article class="jcard" id="j-${esc(x.id)}"><h3><span class="qn">${i + 1}</span>${esc(x.title)}</h3><table class="ctable"><tbody>${row("문제", x.problem)}${row("사용자의 요구와 선택", x.user, "ju")}${row("AI의 제안과 구현", x.ai, "ja")}${row("바뀐 결과", x.change)}${row("확인한 범위와 한계", x.verify, "jv")}${row("다음에 먼저 물을 질문", x.reuse, "jr")}</tbody></table>${x.view ? `<p><span class="link" data-go="${esc(x.view)}">관련 화면 보기</span></p>` : ""}</article>`).join("") + `</div>`;
   }
+  let askAud = "", askIdx = 0; const askAns = {};
+  const askQs = () => (questionsX.questions || []).filter((q) => q.audience === askAud);
+  const askTake = () => { const qs = askQs(), pick = (k) => qs.filter((q) => askAns[q.id] === k); return { qs, know: pick(0), ask: pick(1), lost: pick(2) }; };
+  const askText = () => { const a = (decisionsX.audiences || []).find((x) => x.id === askAud) || {}, t = askTake(), sec = (h, l) => l.length ? `\n[${h}]\n` + l.map((q) => `- ${q.question}\n  물어볼 사람: \n  2주 안의 첫 걸음: `).join("\n") + "\n" : "";
+    return `우리 기관에 던지는 질문 (${a.label || ""})\n` + sec("누구에게 물어야 할지부터 찾을 질문", t.lost) + sec("물어볼 사람을 아는 질문", t.ask) + `\n출처: SC26 고찰과 지식그래프`; };
+  function viewAsk() {
+    const Q = questionsX, auds = decisionsX.audiences || [], opts = Q.options || [];
+    if (!(Q.questions || []).length) return `<div class="doc"><h2>우리 기관에 던지는 질문</h2><p class="note">질문 자료(data/questions.yaml)를 읽지 못했음.</p></div>`;
+    const head = `<h2>우리 기관에 던지는 질문</h2>`;
+    if (!askAud) return `<div class="doc ask">${head}<p class="note">점검표가 아님. 다른 곳에서 있었던 일을 하나 보고, 같은 질문을 우리 기관에 던져 보는 자리임. 점수도 등급도 없음. 답하려다 막히는 질문이 있다면 그것이 가져갈 것임. 고른 답은 이 브라우저 안에만 있고 어디로도 보내지지 않으며, 화면을 닫으면 사라짐.</p><p><b>나는 어느 자리에서 결정하는가</b></p><div class="askaud">${auds.map((a) => `<button data-ask-aud="${esc(a.id)}"><b>${esc(a.label)}</b><span>${esc(a.who)}</span><small>${esc(a.asks)}</small><i>질문 ${(Q.questions || []).filter((q) => q.audience === a.id).length}개</i></button>`).join("")}</div></div>`;
+    const a = auds.find((x) => x.id === askAud) || {}, qs = askQs(), n = qs.length;
+    if (askIdx >= n) { const t = askTake(), li = (q) => `<li><b>${esc(q.question)}</b><div class="fill">물어볼 사람 <u></u></div><div class="fill">2주 안의 첫 걸음 <u></u></div><small><span class="link" data-ask-go="${esc(q.card)}">이 질문의 결정 카드 보기</span></small></li>`;
+      return `<div class="doc ask">${head}<p class="muted">${esc(a.label || "")} · 질문 ${n}개를 모두 보았음</p><section class="asktake"><h3>내가 가져갈 질문</h3>` +
+        (t.lost.length + t.ask.length === 0 ? `<p>모든 질문에 바로 답할 수 있다고 골랐음. 그렇다면 그 답이 사람의 기억이 아니라 다른 사람도 찾을 수 있는 곳에 적혀 있는지를 마지막 질문으로 가져가면 됨.</p>` :
+          (t.lost.length ? `<h4>누구에게 물어야 할지부터 찾을 질문 ${t.lost.length}개</h4><p class="muted">아는 사람이 없다는 것을 알게 된 것이 가장 큰 발견임. 답을 찾기 전에 물어볼 사람부터 찾음.</p><ol>${t.lost.map(li).join("")}</ol>` : "") +
+          (t.ask.length ? `<h4>물어볼 사람을 아는 질문 ${t.ask.length}개</h4><p class="muted">물어보는 것만으로 시작할 수 있음.</p><ol>${t.ask.map(li).join("")}</ol>` : "")) +
+        (t.know.length ? `<p class="muted">바로 답할 수 있다고 고른 질문 ${t.know.length}개는 여기 넣지 않았음.</p>` : "") + `</section>` +
+        `<p class="askbtn"><button id="ask-prev">← 이전 질문</button> <button id="ask-copy">글로 복사</button> <button id="print-view">이 화면 인쇄</button> <button id="ask-reset">다른 자리로 다시</button></p><p class="muted" id="ask-msg">이 화면은 저장되지 않음. 인쇄하거나 복사해 가져갈 것.</p></div>`; }
+    const q = qs[askIdx], ans = askAns[q.id];
+    return `<div class="doc ask">${head}<p class="muted">${esc(a.label || "")} · 질문 ${askIdx + 1} / ${n}</p><div class="askbar"><i style="width:${Math.round(((askIdx + (ans != null ? 1 : 0)) / n) * 100)}%"></i></div>` +
+      `<section class="askq"><p class="lab">다른 곳에서 있었던 일</p><p class="scene">${emph(q.scene)}</p><p class="lab q">우리 기관에 던지는 질문</p><p class="qq">${esc(q.question)}</p>` +
+      `<div class="askopt">${opts.map((o, k) => `<button data-ask-opt="${k}" class="${ans === k ? "on" : ""}">${esc(o)}</button>`).join("")}</div>` +
+      (ans != null ? `<div class="askhint"><p class="lab">시작의 단서</p><p>${emph(q.hint)}</p><p>${(q.refs || []).map(refChip).join("")}</p>${ans === 2 ? `<p class="found">아는 사람이 없다는 것을 알게 된 것이 발견임. 이 질문은 마지막 화면의 '가져갈 질문'에 담김.</p>` : ans === 1 ? `<p class="found">물어볼 사람이 있다면 물어보는 것이 첫 걸음임. 이 질문도 '가져갈 질문'에 담김.</p>` : ""}</div>` : `<p class="muted">하나를 고르면 시작의 단서가 나옴. 맞고 틀린 답은 없음.</p>`) + `</section>` +
+      `<p class="askbtn">${askIdx > 0 ? `<button id="ask-prev">← 이전</button> ` : ""}<button id="ask-next" ${ans == null ? "disabled" : ""}>${askIdx + 1 < n ? "다음 질문 →" : "가져갈 질문 보기 →"}</button> <button id="ask-reset">처음으로</button></p></div>`;
+  }
   let layScope = "", layMode = "layer", layN = 16;
   const LAY = [["Problem", "다루는 문제", "#dc2626"], ["Method", "제안 기법", "#059669"], ["System", "대상 시스템", "#d97706"]];
   function viewLayers() {
@@ -1418,7 +1453,7 @@
       sec("어느 발표에도 쓰이지 않은 개념", "지워도 되는 후보임.", unused, (n) => `<li>${nodeLink(n.id)}</li>`) +
       sec("소속이 없는 인물", "공개 페이지에 소속이 없거나 페이지를 읽지 못한 경우임. 기관·저자 보기에서 빠짐.", noOrg, (n) => `<li>${nodeLink(n.id)}</li>`);
   }
-  const RVIEWS = { heat: viewHeat, pm: viewPM, bridge: viewBridge, org: viewOrg, check: viewCheck, report: viewReport, slides: viewSlides, trend: viewTrend, read: viewRead, export: viewExport, plan: viewPlan, nums: viewNums, cmap: viewCmap, people: viewPeople, journey: viewJourney, layers: viewLayers, decide: viewDecide, tier: viewTier, debate: viewDebate, orgp: viewOrgProfile, onto: viewOnto };
+  const RVIEWS = { heat: viewHeat, pm: viewPM, bridge: viewBridge, org: viewOrg, check: viewCheck, report: viewReport, slides: viewSlides, trend: viewTrend, read: viewRead, export: viewExport, plan: viewPlan, nums: viewNums, cmap: viewCmap, people: viewPeople, ask: viewAsk, journey: viewJourney, layers: viewLayers, decide: viewDecide, tier: viewTier, debate: viewDebate, orgp: viewOrgProfile, onto: viewOnto };
   const lastIn = {};
   function syncTabs() {
     const cur = document.querySelector(`#tabs [data-v="${curView}"]`), g = cur ? cur.parentNode.dataset.g : "an";
@@ -1456,6 +1491,16 @@
     if (op) { orgSel = op.dataset.orgp; curView = "orgp"; return renderView(); }
     const lmd = e.target.closest("#lay-mode button, #lay-n button");
     if (lmd) { if (lmd.parentNode.id === "lay-mode") layMode = lmd.dataset.m; else layN = +lmd.dataset.m; return renderView(); }
+    const aq = e.target.closest("[data-ask-aud], [data-ask-opt], #ask-next, #ask-prev, #ask-reset, #ask-copy, [data-ask-go]");
+    if (aq) { const keep = $("view").scrollTop;
+      if (aq.dataset.askAud) { askAud = aq.dataset.askAud; askIdx = 0; askQs().forEach((q) => delete askAns[q.id]); return renderView(); }
+      if (aq.dataset.askOpt != null) { askAns[askQs()[askIdx].id] = +aq.dataset.askOpt; return renderView(keep); }
+      if (aq.id === "ask-next") { if (askAns[(askQs()[askIdx] || {}).id] == null) return; askIdx++; return renderView(); }
+      if (aq.id === "ask-prev") { askIdx = Math.max(0, askIdx - 1); return renderView(); }
+      if (aq.id === "ask-reset") { askAud = ""; askIdx = 0; return renderView(); }
+      if (aq.dataset.askGo) { const c = (decisionsX.cards || []).find((x) => x.id === aq.dataset.askGo); if (c) decAud = c.audience; return goView("decide"); }
+      if (aq.id === "ask-copy") { const t = askText(), done = (ok) => { const m = $("ask-msg"); if (m) m.textContent = ok ? "복사했음. 메모나 메일에 붙여 넣을 수 있음." : "복사하지 못했음. 인쇄를 이용할 것."; };
+        try { navigator.clipboard.writeText(t).then(() => done(true), () => done(false)); } catch (err) { done(false); } return; } }
     const jl = e.target.closest("[data-j]");
     if (jl) { e.preventDefault(); const el = document.getElementById("j-" + jl.dataset.j); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
     const dmd = e.target.closest("#dec-aud button");
@@ -1844,7 +1889,7 @@
   // ---------- 2단계: 발표·개념·인물을 읽어 지식그래프를 완성하고 분석 보기를 채움 ----------
   const dataReady = (async () => {
     const rest = core ? await loadJson("data/" + manifest.bundle.rest) : null;
-    if (rest) { schema = core.schema; ({ orgs, people, concepts, presentations } = rest); debates = rest.debates || []; numbersX = rest.numbers || {}; if (rest.ratings && rest.ratings.ratings) ratingsX = rest.ratings; if (rest.decisions && rest.decisions.cards) decisionsX = rest.decisions; if (rest.journey && rest.journey.steps) journeyX = rest.journey; }
+    if (rest) { schema = core.schema; ({ orgs, people, concepts, presentations } = rest); debates = rest.debates || []; numbersX = rest.numbers || {}; if (rest.ratings && rest.ratings.ratings) ratingsX = rest.ratings; if (rest.decisions && rest.decisions.cards) decisionsX = rest.decisions; if (rest.journey && rest.journey.steps) journeyX = rest.journey; if (rest.questions && rest.questions.questions) questionsX = rest.questions; }
     else {
       [schema, orgs, people, concepts] = await Promise.all(["schema.yaml", "data/orgs.yaml", "data/people.yaml", "data/concepts.yaml"].map(loadYaml));
       presentations = await Promise.all((manifest.presentations || []).map((f) => loadYaml("data/" + f)));
@@ -1853,6 +1898,7 @@
       if (manifest.ratings) ratingsX = await loadYaml("data/" + manifest.ratings);
       if (manifest.decisions) decisionsX = await loadYaml("data/" + manifest.decisions);
       if (manifest.journey) journeyX = await loadYaml("data/" + manifest.journey);
+      if (manifest.questions) questionsX = await loadYaml("data/" + manifest.questions);
     }
     for (const [id, name] of Object.entries(orgs)) addNode(id, "Organization", { label: name });
     for (const [id, p] of Object.entries(people)) { addNode(id, "Person", { label: p.name }); (p.orgs || []).forEach((o) => addEdge(id, "affiliatedWith", o)); }

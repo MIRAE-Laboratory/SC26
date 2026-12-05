@@ -35,10 +35,11 @@ numx = load(D / man["numbers"]) if man.get("numbers") else {}
 rat = load(D / man["ratings"]) if man.get("ratings") else {}
 dec = load(D / man["decisions"]) if man.get("decisions") else {}
 jour = load(D / man["journey"]) if man.get("journey") else {}
+ques = load(D / man["questions"]) if man.get("questions") else {}
 orgs, people, concepts = load(D / "orgs.yaml"), load(D / "people.yaml"), load(D / "concepts.yaml")
 
 dump(D / "bundle-core.json", dict(schema=schema, overview=overview, themes=themes, sessions=sessions, glossary=glossary, changelog=changelog))
-dump(D / "bundle-rest.json", dict(orgs=orgs, people=people, concepts=concepts, presentations=pres, debates=debates, numbers=numx, ratings=rat, decisions=dec, journey=jour))
+dump(D / "bundle-rest.json", dict(orgs=orgs, people=people, concepts=concepts, presentations=pres, debates=debates, numbers=numx, ratings=rat, decisions=dec, journey=jour, questions=ques))
 if man.get("bundle") != {"core": "bundle-core.json", "rest": "bundle-rest.json"}:
     t = (D / "manifest.yaml").read_text(encoding="utf-8")
     t = re.sub(r"^bundle:.*\n(?:[ \t]+.*\n)*", "", t, flags=re.M)

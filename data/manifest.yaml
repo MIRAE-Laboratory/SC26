@@ -9,6 +9,7 @@ numbers: numbers.yaml
 ratings: ratings.yaml
 decisions: decisions.yaml
 journey: journey.yaml
+questions: questions.yaml
 sessions:
   - sessions/sess126.yaml
   - sessions/sess114.yaml
